@@ -1,9 +1,16 @@
 (() => {
+  const MOBILE_BREAKPOINT = 768;
+  const MOBILE_INITIAL_MENU_COUNT = 6;
+  const SLIDE_INTERVAL_MS = 3800;
+
   const state = {
     data: null,
     reviewsData: null,
     activeCategory: "all",
-    searchQuery: ""
+    searchQuery: "",
+    showAllMobile: false,
+    inquiryIds: new Set(),
+    activeSlide: 0
   };
 
   const elements = {
@@ -11,12 +18,22 @@
     categoryTabs: document.getElementById("category-tabs"),
     menuGrid: document.getElementById("menu-grid"),
     menuEmpty: document.getElementById("menu-empty"),
+    menuExpandWrap: document.getElementById("menu-expand-wrap"),
+    menuExpandBtn: document.getElementById("menu-expand-btn"),
     menuSearch: document.getElementById("menu-search"),
+    inquiryBar: document.getElementById("inquiry-bar"),
+    inquiryCountLabel: document.getElementById("inquiry-count-label"),
+    inquiryItemsSummary: document.getElementById("inquiry-items-summary"),
+    inquiryWhatsappBtn: document.getElementById("inquiry-whatsapp-btn"),
+    inquiryClearBtn: document.getElementById("inquiry-clear-btn"),
     conciergeForm: document.getElementById("concierge-form"),
+    orderItemInput: document.getElementById("order-item"),
     previewText: document.getElementById("whatsapp-preview-text"),
     reviewsList: document.getElementById("reviews-list"),
     reviewsSummaryText: document.getElementById("reviews-summary-text"),
     heroRatingLabel: document.getElementById("hero-rating-label"),
+    slideshow: document.getElementById("hero-slideshow"),
+    slideCaption: document.getElementById("slide-caption"),
     navToggle: document.querySelector(".nav-toggle"),
     mobileNav: document.getElementById("mobile-nav"),
     yearSpan: document.getElementById("current-year")
@@ -38,6 +55,13 @@
     if (!state.data) return "";
     const match = state.data.categories.find((c) => c.id === catId);
     return match ? match.label : "";
+  }
+
+  function getSelectedItemNames() {
+    if (!state.data) return [];
+    return state.data.items
+      .filter((item) => state.inquiryIds.has(item.id))
+      .map((item) => item.name);
   }
 
   function formatVariantsHtml(item, config) {
@@ -81,6 +105,9 @@
     const badgeHtml = item.badge
       ? `<span class="card-badge">${escapeHtml(item.badge)}</span>`
       : "";
+    const isAdded = state.inquiryIds.has(item.id);
+    const addBtnClass = isAdded ? "btn-inquiry-toggle is-added" : "btn-inquiry-toggle";
+    const addBtnLabel = isAdded ? "Added ✓" : "+ Add";
 
     return `
       <article class="product-card">
@@ -101,13 +128,21 @@
           ${formatVariantsHtml(item, config)}
           <div class="product-footer">
             ${formatFooterPriceHtml(item, config)}
-            <a href="${waHref}"
-               class="btn btn-whatsapp btn-sm"
-               target="_blank"
-               rel="noopener noreferrer">
-              <span class="wa-icon" aria-hidden="true"></span>
-              Order
-            </a>
+            <div class="card-cta-group">
+              <button type="button"
+                      class="${addBtnClass}"
+                      data-inquiry-id="${escapeHtml(item.id)}"
+                      aria-pressed="${isAdded ? "true" : "false"}">
+                ${addBtnLabel}
+              </button>
+              <a href="${waHref}"
+                 class="btn btn-whatsapp btn-sm"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                <span class="wa-icon" aria-hidden="true"></span>
+                Order
+              </a>
+            </div>
           </div>
         </div>
       </article>
@@ -159,11 +194,87 @@
     if (filtered.length === 0) {
       elements.menuGrid.innerHTML = "";
       elements.menuEmpty.hidden = false;
+      if (elements.menuExpandWrap) elements.menuExpandWrap.hidden = true;
       return;
     }
 
     elements.menuEmpty.hidden = true;
-    elements.menuGrid.innerHTML = filtered.map((item) => renderCard(item, config)).join("");
+
+    const isCompactMobile =
+      window.innerWidth <= MOBILE_BREAKPOINT &&
+      state.activeCategory === "all" &&
+      !q &&
+      !state.showAllMobile &&
+      filtered.length > MOBILE_INITIAL_MENU_COUNT;
+
+    const visibleItems = isCompactMobile
+      ? filtered.slice(0, MOBILE_INITIAL_MENU_COUNT)
+      : filtered;
+
+    elements.menuGrid.innerHTML = visibleItems.map((item) => renderCard(item, config)).join("");
+
+    if (elements.menuExpandWrap && elements.menuExpandBtn) {
+      if (isCompactMobile) {
+        const remaining = filtered.length - MOBILE_INITIAL_MENU_COUNT;
+        elements.menuExpandBtn.textContent = `Show All ${filtered.length} Bakes (+${remaining} More)`;
+        elements.menuExpandWrap.hidden = false;
+      } else {
+        elements.menuExpandWrap.hidden = true;
+      }
+    }
+  }
+
+  function syncInquiryBar() {
+    if (!elements.inquiryBar) return;
+    const names = getSelectedItemNames();
+    const count = names.length;
+
+    if (count === 0) {
+      elements.inquiryBar.hidden = true;
+      updateConciergePreview();
+      return;
+    }
+
+    elements.inquiryBar.hidden = false;
+    if (elements.inquiryCountLabel) {
+      elements.inquiryCountLabel.textContent =
+        count === 1 ? "1 bake selected for inquiry:" : `${count} bakes selected for inquiry:`;
+    }
+    if (elements.inquiryItemsSummary) {
+      elements.inquiryItemsSummary.textContent = names.join(" · ");
+    }
+
+    const number = state.data?.config?.whatsappNumber || "917889113434";
+    const listText = names.map((name) => `• ${name}`).join("\n");
+    const msg = `Hi Olia Bakes! I'd like to pre-order these 100% eggless bakes:\n${listText}\n\nPlease share availability, sizes & pricing.`;
+    if (elements.inquiryWhatsappBtn) {
+      elements.inquiryWhatsappBtn.setAttribute("href", buildWhatsAppUrl(number, msg));
+    }
+
+    if (elements.orderItemInput) {
+      elements.orderItemInput.value = names.join(", ");
+    }
+    updateConciergePreview();
+  }
+
+  function toggleInquiryItem(itemId) {
+    if (!itemId) return;
+    if (state.inquiryIds.has(itemId)) {
+      state.inquiryIds.delete(itemId);
+    } else {
+      state.inquiryIds.add(itemId);
+    }
+
+    // Update all matching buttons across Bestsellers and Menu grids
+    document.querySelectorAll("[data-inquiry-id]").forEach((btn) => {
+      const id = btn.getAttribute("data-inquiry-id");
+      const added = state.inquiryIds.has(id);
+      btn.classList.toggle("is-added", added);
+      btn.setAttribute("aria-pressed", added ? "true" : "false");
+      btn.textContent = added ? "Added ✓" : "+ Add";
+    });
+
+    syncInquiryBar();
   }
 
   function renderStarsText(rating) {
@@ -217,9 +328,83 @@
       .join("");
   }
 
+  function initSlideshow() {
+    if (!elements.slideshow) return;
+    const slides = Array.from(elements.slideshow.querySelectorAll(".hero-slide"));
+    const dots = Array.from(elements.slideshow.querySelectorAll(".slide-dot"));
+    const prevBtn = elements.slideshow.querySelector(".slide-prev");
+    const nextBtn = elements.slideshow.querySelector(".slide-next");
+
+    if (slides.length <= 1) return;
+
+    function goToSlide(index) {
+      state.activeSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("is-active", i === state.activeSlide);
+      });
+      dots.forEach((dot, i) => {
+        const active = i === state.activeSlide;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      const caption = slides[state.activeSlide]?.getAttribute("data-caption");
+      if (caption && elements.slideCaption) {
+        elements.slideCaption.textContent = caption;
+      }
+    }
+
+    let timerId = null;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function startAutoplay() {
+      if (reducedMotion || timerId !== null) return;
+      timerId = window.setInterval(() => {
+        goToSlide(state.activeSlide + 1);
+      }, SLIDE_INTERVAL_MS);
+    }
+
+    function stopAutoplay() {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        stopAutoplay();
+        goToSlide(state.activeSlide - 1);
+        startAutoplay();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        stopAutoplay();
+        goToSlide(state.activeSlide + 1);
+        startAutoplay();
+      });
+    }
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        stopAutoplay();
+        goToSlide(i);
+        startAutoplay();
+      });
+    });
+
+    elements.slideshow.addEventListener("mouseenter", stopAutoplay);
+    elements.slideshow.addEventListener("mouseleave", startAutoplay);
+    elements.slideshow.addEventListener("focusin", stopAutoplay);
+    elements.slideshow.addEventListener("focusout", startAutoplay);
+
+    startAutoplay();
+  }
+
   function buildConciergeMessage() {
     const occasion = document.getElementById("order-occasion")?.value || "Pre-Order";
-    const item = document.getElementById("order-item")?.value.trim() || "Assorted Tea Cakes / Muffins";
+    const item = elements.orderItemInput?.value.trim() || "Assorted Tea Cakes / Muffins";
     const dateVal = document.getElementById("order-date")?.value;
     const area = document.getElementById("order-area")?.value.trim() || "New Delhi";
     const notes = document.getElementById("order-notes")?.value.trim();
@@ -263,6 +448,32 @@
       });
     }
 
+    if (elements.menuExpandBtn) {
+      elements.menuExpandBtn.addEventListener("click", () => {
+        state.showAllMobile = true;
+        renderMenuGrid();
+      });
+    }
+
+    document.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-inquiry-id]");
+      if (!btn) return;
+      toggleInquiryItem(btn.getAttribute("data-inquiry-id"));
+    });
+
+    if (elements.inquiryClearBtn) {
+      elements.inquiryClearBtn.addEventListener("click", () => {
+        state.inquiryIds.clear();
+        if (elements.orderItemInput) elements.orderItemInput.value = "";
+        document.querySelectorAll("[data-inquiry-id]").forEach((btn) => {
+          btn.classList.remove("is-added");
+          btn.setAttribute("aria-pressed", "false");
+          btn.textContent = "+ Add";
+        });
+        syncInquiryBar();
+      });
+    }
+
     if (elements.conciergeForm) {
       elements.conciergeForm.addEventListener("input", updateConciergePreview);
       elements.conciergeForm.addEventListener("change", updateConciergePreview);
@@ -288,6 +499,15 @@
         }
       });
     }
+
+    let lastCompact = window.innerWidth <= MOBILE_BREAKPOINT;
+    window.addEventListener("resize", () => {
+      const isCompact = window.innerWidth <= MOBILE_BREAKPOINT;
+      if (isCompact !== lastCompact) {
+        lastCompact = isCompact;
+        renderMenuGrid();
+      }
+    });
   }
 
   function syncGlobalWhatsAppLinks(config) {
@@ -336,6 +556,7 @@
       elements.yearSpan.textContent = String(new Date().getFullYear());
     }
 
+    initSlideshow();
     updateConciergePreview();
     bindEvents();
     loadMenu();

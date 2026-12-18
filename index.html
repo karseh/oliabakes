@@ -47,6 +47,14 @@
     ],
     "telephone": "+91-78891-13434",
     "servesCuisine": ["Bakery", "Eggless Cakes", "Tea Cakes", "Muffins", "Brownies", "Cookies"],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "09:00",
+        "closes": "21:00"
+      }
+    ],
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "New Delhi",
@@ -55,7 +63,7 @@
     },
     "sameAs": [
       "https://www.instagram.com/olia.bakes/",
-      "https://maps.app.goo.gl/Y3wY3f4Xsxm8ymTk8"
+      "https://maps.app.goo.gl/2D1i4rezz8CkyFy96"
     ],
     "aggregateRating": {
       "@type": "AggregateRating",
@@ -81,26 +89,26 @@
       },
       {
         "@type": "Question",
-        "name": "How do I place a pre-order with Olia Bakes?",
+        "name": "How do I place a pre-order?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Olia Bakes operates strictly on pre-orders so every item is baked fresh to order. Tap any Order on WhatsApp button or message +91 78891 13434 with your chosen flavour and preferred date."
+          "text": "Tap Order on WhatsApp on any item (or use the Order Inquiry Builder on oliabakes.com) to message +91 78891 13434 with your preferred bake and date. We will confirm slot availability and arrange pickup or delivery details directly."
         }
       },
       {
         "@type": "Question",
-        "name": "What flavours are on the Olia Bakes Tea Cake and Muffin menu?",
+        "name": "How do I check prices, weights, and flavour options?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Our signature Tea Cakes include Walnut, Choco Chip, Marble, Chocolate Banana, and Chocolate (alongside Carrot & Walnut Cake and seasonal Winter Plum Cake). Our Muffins include Vanilla, Chocolate, Choco Chip, Red Velvet, and Marble."
+          "text": "Because our bakes are handcrafted to order, message us on WhatsApp at +91 78891 13434 (Daily 9 AM – 9 PM) for current sizes, custom box mixes, and pricing."
         }
       },
       {
         "@type": "Question",
-        "name": "How do I check prices, sizes, and celebration cake customization?",
+        "name": "Can I order gift boxes or custom toppers for celebrations?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Tap Order on WhatsApp or message +91 78891 13434 with your occasion, flavour preference, and preferred date to confirm availability, sizing, and pricing."
+          "text": "Yes—we offer 6-pack muffin boxes, individually wrapped cookie gift boxes, brownie gift boxes, seasonal plum cakes, and celebration cakes with Happy Birthday or Happy Anniversary toppers."
         }
       }
     ]
@@ -223,16 +231,73 @@
         </div>
 
         <div class="hero-media">
-          <div class="hero-frame">
-            <img src="images/hero-chocolate-bundt.webp"
-                 alt="Olia Bakes 100% eggless chocolate swirl bundt cake"
-                 width="1199"
-                 height="820"
-                 fetchpriority="high" />
+          <div class="hero-frame hero-slideshow" id="hero-slideshow" role="region" aria-roledescription="carousel" aria-label="Featured Olia Bakes creations">
+            <div class="slideshow-track">
+              <figure class="hero-slide is-active" data-caption="Chocolate Swirl Bundt · 100% Eggless">
+                <img src="images/hero-chocolate-bundt.webp"
+                     alt="Olia Bakes 100% eggless chocolate swirl bundt cake"
+                     width="1199"
+                     height="820"
+                     fetchpriority="high" />
+              </figure>
+              <figure class="hero-slide" data-caption="6-Pack Muffin Box · Gift Ready">
+                <img src="images/assorted-muffins-box.webp"
+                     alt="Assorted 6-pack 100% eggless muffin gift box by Olia Bakes"
+                     width="900"
+                     height="685"
+                     loading="lazy"
+                     decoding="async" />
+              </figure>
+              <figure class="hero-slide" data-caption="Carrot &amp; Walnut Cake · Small Batch">
+                <img src="images/carrot-walnut-cake.webp"
+                     alt="100% eggless Carrot &amp; Walnut Cake topped with walnuts"
+                     width="900"
+                     height="763"
+                     loading="lazy"
+                     decoding="async" />
+              </figure>
+              <figure class="hero-slide" data-caption="Ferrero Celebration Cake · Custom">
+                <img src="images/ferrero-celebration-cake.webp"
+                     alt="100% eggless Ferrero Rocher chocolate celebration bundt cake"
+                     width="900"
+                     height="991"
+                     loading="lazy"
+                     decoding="async" />
+              </figure>
+              <figure class="hero-slide" data-caption="Chocolate Brownies · Small Batch">
+                <img src="images/fudgy-brownies-stack.webp"
+                     alt="Stack of 100% eggless chocolate brownies by Olia Bakes"
+                     width="900"
+                     height="864"
+                     loading="lazy"
+                     decoding="async" />
+              </figure>
+              <figure class="hero-slide" data-caption="Winter Special Plum Cake · 5★ Favourite">
+                <img src="images/winter-plum-cake.webp"
+                     alt="100% eggless Winter Special Plum Cake with fruits and nuts"
+                     width="900"
+                     height="631"
+                     loading="lazy"
+                     decoding="async" />
+              </figure>
+            </div>
+
+            <button type="button" class="slide-arrow slide-prev" aria-label="Previous cake photo">‹</button>
+            <button type="button" class="slide-arrow slide-next" aria-label="Next cake photo">›</button>
+
             <div class="hero-floating-card">
-              <span class="floating-label">Pre-Orders Open</span>
+              <span class="floating-label" id="slide-caption">Chocolate Swirl Bundt · 100% Eggless</span>
               <strong>+91 78891 13434</strong>
-              <span>Tap to chat &amp; customize</span>
+              <span>Pre-Orders Open · Daily 9 AM – 9 PM</span>
+            </div>
+
+            <div class="slide-dots" id="slide-dots" role="tablist" aria-label="Choose cake photo">
+              <button type="button" class="slide-dot is-active" aria-label="Slide 1" aria-selected="true"></button>
+              <button type="button" class="slide-dot" aria-label="Slide 2" aria-selected="false"></button>
+              <button type="button" class="slide-dot" aria-label="Slide 3" aria-selected="false"></button>
+              <button type="button" class="slide-dot" aria-label="Slide 4" aria-selected="false"></button>
+              <button type="button" class="slide-dot" aria-label="Slide 5" aria-selected="false"></button>
+              <button type="button" class="slide-dot" aria-label="Slide 6" aria-selected="false"></button>
             </div>
           </div>
         </div>
@@ -294,8 +359,31 @@
           </div>
         </div>
 
+        <div class="inquiry-bag-bar" id="inquiry-bar" hidden aria-live="polite">
+          <div class="inquiry-bag-info">
+            <strong id="inquiry-count-label">0 bakes selected</strong>
+            <span id="inquiry-items-summary"></span>
+          </div>
+          <div class="inquiry-bag-actions">
+            <a href="#"
+               id="inquiry-whatsapp-btn"
+               class="btn btn-whatsapp btn-sm"
+               target="_blank"
+               rel="noopener noreferrer">
+              <span class="wa-icon" aria-hidden="true"></span>
+              Send Inquiry on WhatsApp
+            </a>
+            <a href="#custom-order" class="btn btn-outline btn-sm">Add Date &amp; Notes</a>
+            <button type="button" class="btn-clear-bag" id="inquiry-clear-btn">Clear</button>
+          </div>
+        </div>
+
         <div class="menu-grid" id="menu-grid" aria-live="polite">
           <!-- Populated dynamically from data/menu.json -->
+        </div>
+
+        <div class="menu-expand-wrap" id="menu-expand-wrap" hidden>
+          <button type="button" class="btn btn-outline" id="menu-expand-btn">Show All 20 Bakes</button>
         </div>
 
         <div class="menu-empty" id="menu-empty" hidden>
@@ -476,13 +564,13 @@
             </div>
 
             <div class="review-actions">
-              <a href="https://maps.app.goo.gl/Y3wY3f4Xsxm8ymTk8"
+              <a href="https://maps.app.goo.gl/2D1i4rezz8CkyFy96"
                  target="_blank"
                  rel="noopener noreferrer"
                  class="btn btn-outline btn-sm">
                 View on Google Maps
               </a>
-              <a href="https://maps.app.goo.gl/Y3wY3f4Xsxm8ymTk8"
+              <a href="https://maps.app.goo.gl/2D1i4rezz8CkyFy96"
                  target="_blank"
                  rel="noopener noreferrer"
                  class="btn btn-gold-soft btn-sm">
@@ -535,7 +623,7 @@
             <li>FSSAI Reg. No. 23326002003412</li>
           </ul>
           <div class="hours-note">
-            <strong>Order &amp; Availability Inquiries:</strong> Message us on WhatsApp or call <a href="tel:+917889113434">+91 78891 13434</a>.
+            <strong>Order &amp; Availability Inquiries (Daily 9 AM – 9 PM):</strong> Message us on WhatsApp or call <a href="tel:+917889113434">+91 78891 13434</a>.
           </div>
         </div>
 
@@ -603,7 +691,7 @@
           </li>
           <li><a href="tel:+917889113434">Call: +91 78891 13434</a></li>
           <li><a href="https://www.instagram.com/olia.bakes/" target="_blank" rel="noopener noreferrer">Instagram: @olia.bakes</a></li>
-          <li><a href="https://maps.app.goo.gl/Y3wY3f4Xsxm8ymTk8" target="_blank" rel="noopener noreferrer">Google Business Profile</a></li>
+          <li><a href="https://maps.app.goo.gl/2D1i4rezz8CkyFy96" target="_blank" rel="noopener noreferrer">Google Business Profile</a></li>
         </ul>
       </div>
     </div>
