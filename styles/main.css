@@ -511,38 +511,24 @@ summary:focus-visible {
   transform: scale(1.25);
 }
 
-.hero-floating-card {
+.slide-caption-pill {
   position: absolute;
   left: 1rem;
   bottom: 1rem;
   z-index: 3;
   max-width: calc(100% - 9.5rem);
-  background: rgba(250, 246, 240, 0.94);
+  background: rgba(38, 23, 16, 0.72);
   backdrop-filter: blur(8px);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 0.68rem 0.95rem;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-md);
-}
-
-.floating-label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--gold);
-  font-weight: 700;
-}
-
-.hero-floating-card strong {
-  font-size: 1rem;
-  color: var(--espresso);
-}
-
-.hero-floating-card span:last-child {
-  font-size: 0.78rem;
-  color: var(--muted);
+  color: #FAF6F0;
+  border: 1px solid rgba(250, 246, 240, 0.22);
+  border-radius: 999px;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Sections & Headers */
@@ -1090,6 +1076,12 @@ summary:focus-visible {
   color: var(--espresso);
 }
 
+.direct-hours {
+  font-size: 0.82rem;
+  color: var(--cocoa);
+  font-weight: 500;
+}
+
 .concierge-form {
   display: grid;
   gap: 1rem;
@@ -1570,26 +1562,12 @@ summary:focus-visible {
     padding: 0.75rem 1.2rem;
   }
 
-  .hero-floating-card {
+  .slide-caption-pill {
     left: 0.65rem;
     bottom: 0.65rem;
-    padding: 0.42rem 0.7rem;
+    padding: 0.32rem 0.72rem;
+    font-size: 0.76rem;
     max-width: calc(100% - 8.2rem);
-  }
-
-  .floating-label {
-    font-size: 0.64rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .hero-floating-card strong {
-    font-size: 0.88rem;
-  }
-
-  .hero-floating-card span:last-child {
-    display: none;
   }
 
   .section {
