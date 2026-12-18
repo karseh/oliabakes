@@ -1,0 +1,261 @@
+{
+  "config": {
+    "brandName": "Olia Bakes",
+    "tagline": "Thoughtfully baked, Made to be Savoured",
+    "location": "New Delhi",
+    "whatsappNumber": "917889113434",
+    "displayPhone": "+91 78891 13434",
+    "instagramHandle": "@olia.bakes",
+    "instagramUrl": "https://www.instagram.com/olia.bakes/",
+    "googleMapsUrl": "https://maps.app.goo.gl/Y3wY3f4Xsxm8ymTk8",
+    "currencySymbol": "₹",
+    "showPrices": false,
+    "showSizes": false,
+    "priceHiddenLabel": "Message on WhatsApp for quote",
+    "defaultGreeting": "Hi Olia Bakes! I would like to place a 100% eggless pre-order."
+  },
+  "categories": [
+    {
+      "id": "all",
+      "label": "All Bakes"
+    },
+    {
+      "id": "tea-cakes",
+      "label": "Tea Cakes"
+    },
+    {
+      "id": "muffins",
+      "label": "Muffins"
+    },
+    {
+      "id": "brownies-cookies",
+      "label": "Brownies & Cookies"
+    },
+    {
+      "id": "celebration-seasonal",
+      "label": "Celebration & Seasonal"
+    }
+  ],
+  "items": [
+    {
+      "id": "chocolate-swirl-bundt",
+      "name": "Chocolate Tea Cake (Swirl Bundt)",
+      "category": "tea-cakes",
+      "description": "100% eggless rich chocolate tea cake baked fresh to order with pure butter and deep cocoa.",
+      "image": "images/hero-chocolate-bundt.webp",
+      "badge": "Bestseller",
+      "eggless": true,
+      "featured": true,
+      "variants": []
+    },
+    {
+      "id": "walnut-tea-cake",
+      "name": "Walnut Tea Cake",
+      "category": "tea-cakes",
+      "description": "Handcrafted 100% eggless fluted tea cake studded with walnuts—a signature menu favourite.",
+      "image": "images/walnut-tea-cake.webp",
+      "badge": "Menu Classic",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "choco-chip-tea-cake",
+      "name": "Choco Chip Tea Cake",
+      "category": "tea-cakes",
+      "description": "100% eggless golden butter tea cake dotted generously with chocolate chips and baked fresh to order.",
+      "image": "images/chocochip-tea-cake.webp",
+      "badge": "Menu Classic",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "marble-tea-cake",
+      "name": "Marble Tea Cake",
+      "category": "tea-cakes",
+      "description": "Swirled vanilla and chocolate 100% eggless tea cake crafted with pure butter and rich chocolate.",
+      "image": "images/marble-tea-cake.webp",
+      "badge": "Menu Classic",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "chocolate-banana-tea-cake",
+      "name": "Chocolate Banana Tea Cake",
+      "category": "tea-cakes",
+      "description": "Moist 100% eggless chocolate banana tea cake from our signature menu, baked fresh on pre-order.",
+      "image": "images/chocolate-banana-cake.webp",
+      "badge": "Menu Classic",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "classic-chocolate-tea-cake",
+      "name": "Classic Chocolate Ring Cake",
+      "category": "tea-cakes",
+      "description": "Rich, soft 100% eggless chocolate cake made with pure butter and premium ingredients.",
+      "image": "images/chocolate-tea-cake.webp",
+      "badge": "",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "carrot-walnut-cake",
+      "name": "Carrot & Walnut Cake",
+      "category": "tea-cakes",
+      "description": "Handcrafted 100% eggless carrot cake topped with chopped walnuts—baked fresh to order.",
+      "image": "images/carrot-walnut-cake.webp",
+      "badge": "Featured Bake",
+      "eggless": true,
+      "featured": true,
+      "variants": []
+    },
+    {
+      "id": "assorted-muffin-box",
+      "name": "Assorted Muffin Box (Vanilla, Choco Chip & Chocolate)",
+      "category": "muffins",
+      "description": "Gift-ready box of 6 handcrafted 100% eggless muffins—available in Vanilla, Chocolate, Choco Chip, Red Velvet, and Marble.",
+      "image": "images/assorted-muffins-box.webp",
+      "badge": "Bestseller",
+      "eggless": true,
+      "featured": true,
+      "variants": []
+    },
+    {
+      "id": "red-velvet-muffins",
+      "name": "Red Velvet & Chocolate Muffin Box",
+      "category": "muffins",
+      "description": "Box of 6 100% eggless Red Velvet choco-chip and rich chocolate muffins baked fresh for gifting or tea-time.",
+      "image": "images/red-velvet-muffins-box.webp",
+      "badge": "Gift Box",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "double-chocolate-muffins",
+      "name": "Chocolate & Marble Muffins",
+      "category": "muffins",
+      "description": "Freshly baked 100% eggless muffins crafted with rich chocolate—order your custom flavour mix via WhatsApp.",
+      "image": "images/double-choc-muffins.webp",
+      "badge": "",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "fudgy-chocolate-brownies",
+      "name": "Chocolate Brownies",
+      "category": "brownies-cookies",
+      "description": "100% eggless chocolate brownies baked in small batches with pure butter and rich chocolate.",
+      "image": "images/fudgy-brownies-stack.webp",
+      "badge": "Bestseller",
+      "eggless": true,
+      "featured": true,
+      "variants": []
+    },
+    {
+      "id": "brownie-gift-box",
+      "name": "Chocolate Brownies Gift Box",
+      "category": "brownies-cookies",
+      "description": "Presentation box of 100% eggless chocolate brownies lined on a lace doily—ready for celebrations & gifting.",
+      "image": "images/brownies-gift-box.webp",
+      "badge": "Gift Ready",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "double-chocochip-cookies",
+      "name": "Double Chocolate Chip Cookies",
+      "category": "brownies-cookies",
+      "description": "Handcrafted 100% eggless dark cocoa cookies dotted with chocolate chips and baked fresh to order.",
+      "image": "images/chocochip-cookies-stack.webp",
+      "badge": "",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "wrapped-cookie-hamper",
+      "name": "Individually Wrapped Cookie Gift Box",
+      "category": "brownies-cookies",
+      "description": "Box of 6 individually wrapped 100% eggless chocolate cookies—neat for gifting, parties & festive hampers.",
+      "image": "images/cookies-gift-box.webp",
+      "badge": "Gift Box",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "winter-plum-cake",
+      "name": "Winter Special Plum Cake",
+      "category": "celebration-seasonal",
+      "description": "Seasonal 100% eggless fruit & nut plum cake—praised in our 5-star Google review and baked fresh on pre-order.",
+      "image": "images/winter-plum-cake.webp",
+      "badge": "Seasonal 5★",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "ferrero-celebration-cake",
+      "name": "Ferrero Rocher Chocolate Celebration Cake",
+      "category": "celebration-seasonal",
+      "description": "100% eggless chocolate bundt finished with dark chocolate glaze, gold pearls, Ferrero Rocher & Happy Birthday topper.",
+      "image": "images/ferrero-celebration-cake.webp",
+      "badge": "Custom Order",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "kitkat-ferrero-cake",
+      "name": "KitKat & Ferrero Birthday Cake",
+      "category": "celebration-seasonal",
+      "description": "100% eggless chocolate celebration cake topped with KitKat, Ferrero Rocher & a custom birthday plaque.",
+      "image": "images/kitkat-ferrero-cake.webp",
+      "badge": "Birthday",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "anniversary-marble-bundt",
+      "name": "Anniversary Marble Bundt Cake",
+      "category": "celebration-seasonal",
+      "description": "Two-tone 100% eggless marble bundt cake styled with a butterfly accent & Happy Anniversary topper.",
+      "image": "images/anniversary-marble-bundt.webp",
+      "badge": "Anniversary",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "chocolate-drizzle-cake",
+      "name": "Chocolate Drizzle Celebration Ring",
+      "category": "celebration-seasonal",
+      "description": "100% eggless ring cake finished with piped chocolate drizzle and pearl sprinkles—customizable for birthdays & milestones.",
+      "image": "images/chocolate-drizzle-cake.webp",
+      "badge": "Custom Order",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    },
+    {
+      "id": "heart-chocolate-cake",
+      "name": "Heart-Shaped Chocolate Cake",
+      "category": "celebration-seasonal",
+      "description": "Heart-shaped 100% eggless chocolate cake topped with cocoa swirl, gold pearls & personalized celebration topper.",
+      "image": "images/heart-chocolate-cake.webp",
+      "badge": "Occasions",
+      "eggless": true,
+      "featured": false,
+      "variants": []
+    }
+  ]
+}
