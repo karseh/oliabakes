@@ -9,9 +9,9 @@ All editable data lives in two JSON files (no build step required):
 1. **Menu, Sizes & Pricing (`data/menu.json`):**
    - Set `"showSizes": true` and/or `"showPrices": true` under `"config"` when ready.
    - Add `"variants": [{"size": "500g", "price": 650}]` inside any item, or add new items to `"items"`.
-2. **Google Reviews (`data/reviews.json`):**
-   - Reviews automatically sort **newest-first** by `"date"` (`YYYY-MM-DD`).
-   - Update `"averageRating"`, `"totalReviews"`, and add new entries to `"reviews"`—or connect a daily GitHub Action / Cloudflare Worker to refresh `data/reviews.json` automatically via the Google Business Profile / Places API.
+2. **Google Reviews (`data/reviews.json`) & Daily Automation:**
+   - Reviews automatically sort **newest-first** by `"date"` (`ISO` timestamp or `YYYY-MM-DD`).
+   - **Automated Daily Sync (`.github/workflows/sync-reviews.yml`):** Add `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` under **GitHub → Settings → Secrets and variables → Actions** to sync reviews automatically once daily at 09:30 AM IST (merges new reviews without deleting older ones). Until those secrets are added, the workflow safely skips without errors and you can edit `data/reviews.json` anytime.
 
 ## Free Hosting & Connecting `oliabakes.com` (Squarespace Domains)
 

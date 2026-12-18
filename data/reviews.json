@@ -2,18 +2,36 @@
   "config": {
     "source": "Google Business Profile",
     "averageRating": 5.0,
-    "totalReviews": 1,
+    "totalReviews": 3,
     "googleMapsUrl": "https://maps.app.goo.gl/Y3wY3f4Xsxm8ymTk8",
-    "maxDisplayed": 6
+    "maxDisplayed": 12
   },
   "reviews": [
     {
-      "id": "rev-shilpa-puri-2026-12",
+      "id": "rev-dipin-gupta-2026-12-18",
+      "author": "dipin gupta",
+      "rating": 5,
+      "date": "2026-12-18T07:30:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Take out · Google Maps",
+      "text": "Amazing cakes by them . Heaven for cake lovers"
+    },
+    {
+      "id": "rev-rita-puri-2026-12-18",
+      "author": "rita Puri",
+      "rating": 5,
+      "date": "2026-12-18T06:30:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Delivery · Local Guide · Google Maps",
+      "text": "Yummiest cake .. irresistible"
+    },
+    {
+      "id": "rev-shilpa-puri-2026-12-18",
       "author": "Shilpa Puri",
       "rating": 5,
-      "date": "2026-12-17",
-      "relativeDate": "Recent Google Review",
-      "verifiedLabel": "Verified Customer · Google Maps",
+      "date": "2026-12-18T00:30:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Verified Repeat Customer · Google Maps",
       "text": "I have ordered multiple times from olia bakes and must say all of them were amazing.made with best ingredients and loads of love and passion. Recently ordered winter special plum cake which was again a wonderful experience. Keep it up."
     }
   ]
