@@ -1001,7 +1001,7 @@ summary:focus-visible {
 }
 
 .reviews-list.is-multi {
-  max-height: 360px;
+  max-height: 540px;
   overflow-y: auto;
   padding-right: 0.35rem;
 }
@@ -1395,6 +1395,12 @@ summary:focus-visible {
 
   .product-media img {
     aspect-ratio: 16 / 10;
+  }
+
+  .reviews-list.is-multi {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
   }
 
   .concierge-card {
