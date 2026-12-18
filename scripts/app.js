@@ -28,6 +28,7 @@
     inquiryClearBtn: document.getElementById("inquiry-clear-btn"),
     conciergeForm: document.getElementById("concierge-form"),
     orderItemInput: document.getElementById("order-item"),
+    copyPhoneBtn: document.getElementById("copy-phone-btn"),
     previewText: document.getElementById("whatsapp-preview-text"),
     reviewsList: document.getElementById("reviews-list"),
     reviewsSummaryText: document.getElementById("reviews-summary-text"),
@@ -471,6 +472,31 @@
           btn.textContent = "+ Add";
         });
         syncInquiryBar();
+      });
+    }
+
+    if (elements.copyPhoneBtn) {
+      elements.copyPhoneBtn.addEventListener("click", async () => {
+        const numberText = state.data?.config?.displayPhone || "+91 78891 13434";
+        try {
+          await navigator.clipboard.writeText(numberText);
+        } catch {
+          const temp = document.createElement("textarea");
+          temp.value = numberText;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "absolute";
+          temp.style.left = "-9999px";
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+        }
+        elements.copyPhoneBtn.textContent = "Copied ✓";
+        elements.copyPhoneBtn.classList.add("is-copied");
+        window.setTimeout(() => {
+          elements.copyPhoneBtn.textContent = "Copy Number";
+          elements.copyPhoneBtn.classList.remove("is-copied");
+        }, 2000);
       });
     }
 

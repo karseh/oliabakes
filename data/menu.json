@@ -39,7 +39,7 @@
   "items": [
     {
       "id": "chocolate-swirl-bundt",
-      "name": "Chocolate Tea Cake (Swirl Bundt)",
+      "name": "Chocolate Swirl Bundt",
       "category": "tea-cakes",
       "description": "100% eggless rich chocolate tea cake baked fresh to order with pure butter and deep cocoa.",
       "image": "images/hero-chocolate-bundt.webp",
@@ -116,7 +116,7 @@
     },
     {
       "id": "assorted-muffin-box",
-      "name": "Assorted Muffin Box (Vanilla, Choco Chip & Chocolate)",
+      "name": "Assorted Muffin Box",
       "category": "muffins",
       "description": "Gift-ready box of 6 handcrafted 100% eggless muffins—available in Vanilla, Chocolate, Choco Chip, Red Velvet, and Marble.",
       "image": "images/assorted-muffins-box.webp",

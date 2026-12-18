@@ -1070,10 +1070,41 @@ summary:focus-visible {
   color: var(--muted);
 }
 
+.phone-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
 .phone-link {
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--espresso);
+}
+
+.btn-copy-phone {
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--espresso);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-copy-phone:hover {
+  border-color: var(--gold);
+  background: var(--gold-light);
+}
+
+.btn-copy-phone.is-copied {
+  background: var(--eggless-bg);
+  border-color: var(--eggless);
+  color: var(--eggless);
 }
 
 .direct-hours {
