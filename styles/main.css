@@ -600,6 +600,10 @@ summary:focus-visible {
   margin-bottom: 1.75rem;
 }
 
+.quick-menu-card-4 {
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+}
+
 .quick-menu-col h3 {
   font-family: var(--font-serif);
   font-size: 1.28rem;
@@ -910,6 +914,19 @@ summary:focus-visible {
   border: 1px solid var(--border);
 }
 
+.variant-pill.is-custom {
+  background: var(--gold-light);
+  border-color: #DFC9A4;
+  color: var(--cocoa);
+}
+
+.ganache-note {
+  margin: -0.35rem 0 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
 .product-footer {
   display: flex;
   flex-wrap: wrap;
@@ -1180,7 +1197,7 @@ summary:focus-visible {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   gap: 1.75rem;
-  align-items: stretch;
+  align-items: start;
 }
 
 .reviews-panel,
@@ -1192,7 +1209,7 @@ summary:focus-visible {
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 1.2rem;
 }
 
@@ -1212,9 +1229,9 @@ summary:focus-visible {
 }
 
 .reviews-list.is-multi {
-  max-height: 540px;
-  overflow-y: auto;
-  padding-right: 0.35rem;
+  max-height: none;
+  overflow-y: visible;
+  padding-right: 0;
 }
 
 .review-item {

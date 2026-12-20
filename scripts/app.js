@@ -32,6 +32,7 @@
     previewText: document.getElementById("whatsapp-preview-text"),
     reviewsList: document.getElementById("reviews-list"),
     reviewsSummaryText: document.getElementById("reviews-summary-text"),
+    reviewsViewAllBtn: document.getElementById("reviews-view-all-btn"),
     heroRatingLabel: document.getElementById("hero-rating-label"),
     slideshow: document.getElementById("hero-slideshow"),
     slideCaption: document.getElementById("slide-caption"),
@@ -78,7 +79,10 @@
             : "";
 
         const label = [sizePart, pricePart].filter(Boolean).join(" · ");
-        return label ? `<span class="variant-pill">${escapeHtml(label)}</span>` : "";
+        if (!label) return "";
+        const isCustom = /custom/i.test(label);
+        const cls = isCustom ? "variant-pill is-custom" : "variant-pill";
+        return `<span class="${cls}">${escapeHtml(label)}</span>`;
       })
       .filter(Boolean)
       .join("");
@@ -109,6 +113,9 @@
     const isAdded = state.inquiryIds.has(item.id);
     const addBtnClass = isAdded ? "btn-inquiry-toggle is-added" : "btn-inquiry-toggle";
     const addBtnLabel = isAdded ? "Added ✓" : "+ Add";
+    const ganacheHtml = item.ganacheOption
+      ? `<p class="ganache-note">Optional Chocolate Ganache Finish Available</p>`
+      : "";
 
     return `
       <article class="product-card">
@@ -127,6 +134,7 @@
           <h3 class="product-title">${escapeHtml(item.name)}</h3>
           <p class="product-desc">${escapeHtml(item.description)}</p>
           ${formatVariantsHtml(item, config)}
+          ${ganacheHtml}
           <div class="product-footer">
             ${formatFooterPriceHtml(item, config)}
             <div class="card-cta-group">
@@ -296,6 +304,12 @@
     }
     if (elements.heroRatingLabel) {
       elements.heroRatingLabel.textContent = `${avg} on Google`;
+    }
+    if (elements.reviewsViewAllBtn) {
+      elements.reviewsViewAllBtn.textContent = `Show All ${total} Reviews on Google →`;
+      if (config.googleMapsUrl) {
+        elements.reviewsViewAllBtn.setAttribute("href", config.googleMapsUrl);
+      }
     }
 
     const maxDisplayed = Number(config.maxDisplayed || 6);

@@ -2,11 +2,56 @@
   "config": {
     "source": "Google Business Profile",
     "averageRating": 5.0,
-    "totalReviews": 3,
-    "googleMapsUrl": "https://maps.app.goo.gl/2D1i4rezz8CkyFy96",
-    "maxDisplayed": 12
+    "totalReviews": 11,
+    "googleMapsUrl": "https://maps.app.goo.gl/nT5dbuDNfiSDZed57",
+    "maxDisplayed": 4
   },
   "reviews": [
+    {
+      "id": "rev-sadia-anwar-2026-12-20",
+      "author": "Sadia Anwar",
+      "rating": 5,
+      "date": "2026-12-20T06:55:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · With Photo",
+      "text": "The cake was absolutely delicious! It had a perfectly balanced flavour, with just the right amount of sweetness. The chocolate chips added an amazing touch and made every bite even more delightful. Truly loved the taste and texture. Highly recommended!"
+    },
+    {
+      "id": "rev-himanshi-chanana-2026-12-19",
+      "author": "Himanshi Chanana",
+      "rating": 5,
+      "date": "2026-12-19T09:55:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · Food 5/5",
+      "text": "If you are looking for delicious homemade cakes then Olia bakes is one place i always rely on and i am never disappointed. Her cakes are a perfect combination of love and sweetness. Would highly recommend it."
+    },
+    {
+      "id": "rev-kriiti-chanana-2026-12-19",
+      "author": "KRIITI CHANANA",
+      "rating": 5,
+      "date": "2026-12-19T08:55:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · With Photo",
+      "text": "Marble cake is incredibly delicious! Worth ordering every time.. Would also recommend trying their chocolate vanilla cupcakes!"
+    },
+    {
+      "id": "rev-vikramjit-kaur-2026-12-19",
+      "author": "Vikramjit Kaur",
+      "rating": 5,
+      "date": "2026-12-19T07:55:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · With Photo",
+      "text": "The chocolate brownie I ordered was absolutely delicious!!!!! The taste was excellent, with a perfectly gooey and rich texture. The packaging was very impressive, and the delivery was prompt and hassle-free. Truly a delightful experience. Highly recommended!!!!!!"
+    },
+    {
+      "id": "rev-anjali-chaturvedi-2026-12-19",
+      "author": "Anjali Chaturvedi",
+      "rating": 5,
+      "date": "2026-12-19T06:55:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · With Photo",
+      "text": "Cake is very yummy.. We love to eat this cake thousand times."
+    },
     {
       "id": "rev-dipin-gupta-2026-12-18",
       "author": "dipin gupta",

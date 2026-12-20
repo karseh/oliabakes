@@ -7,10 +7,10 @@
     "displayPhone": "+91 78891 13434",
     "instagramHandle": "@olia.bakes",
     "instagramUrl": "https://www.instagram.com/olia.bakes/",
-    "googleMapsUrl": "https://maps.app.goo.gl/2D1i4rezz8CkyFy96",
+    "googleMapsUrl": "https://maps.app.goo.gl/nT5dbuDNfiSDZed57",
     "currencySymbol": "₹",
     "showPrices": false,
-    "showSizes": false,
+    "showSizes": true,
     "priceHiddenLabel": "Price on WhatsApp",
     "defaultGreeting": "Hi Olia Bakes! I would like to place a 100% eggless pre-order."
   },
@@ -32,6 +32,10 @@
       "label": "Brownies & Cookies"
     },
     {
+      "id": "brookies",
+      "label": "Brookies"
+    },
+    {
       "id": "celebration-seasonal",
       "label": "Celebration & Seasonal"
     }
@@ -46,7 +50,12 @@
       "badge": "Bestseller",
       "eggless": true,
       "featured": true,
-      "variants": []
+      "ganacheOption": true,
+      "variants": [
+        { "size": "400gm", "price": null },
+        { "size": "800gm", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "walnut-tea-cake",
@@ -57,7 +66,12 @@
       "badge": "Menu Classic",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "ganacheOption": true,
+      "variants": [
+        { "size": "400gm", "price": null },
+        { "size": "800gm", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "choco-chip-tea-cake",
@@ -68,7 +82,12 @@
       "badge": "Menu Classic",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "ganacheOption": true,
+      "variants": [
+        { "size": "400gm", "price": null },
+        { "size": "800gm", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "marble-tea-cake",
@@ -79,7 +98,12 @@
       "badge": "Menu Classic",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "ganacheOption": true,
+      "variants": [
+        { "size": "400gm", "price": null },
+        { "size": "800gm", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "chocolate-banana-tea-cake",
@@ -90,7 +114,12 @@
       "badge": "Menu Classic",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "ganacheOption": true,
+      "variants": [
+        { "size": "400gm", "price": null },
+        { "size": "800gm", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "classic-chocolate-tea-cake",
@@ -101,7 +130,12 @@
       "badge": "",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "ganacheOption": true,
+      "variants": [
+        { "size": "400gm", "price": null },
+        { "size": "800gm", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "carrot-walnut-cake",
@@ -112,7 +146,12 @@
       "badge": "Featured Bake",
       "eggless": true,
       "featured": true,
-      "variants": []
+      "ganacheOption": true,
+      "variants": [
+        { "size": "400gm", "price": null },
+        { "size": "800gm", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "assorted-muffin-box",
@@ -123,7 +162,10 @@
       "badge": "Bestseller",
       "eggless": true,
       "featured": true,
-      "variants": []
+      "variants": [
+        { "size": "Box of 6", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "red-velvet-muffins",
@@ -134,7 +176,10 @@
       "badge": "Gift Box",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "variants": [
+        { "size": "Box of 6", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "double-chocolate-muffins",
@@ -145,7 +190,10 @@
       "badge": "",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "variants": [
+        { "size": "Box of 6", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "fudgy-chocolate-brownies",
@@ -156,7 +204,10 @@
       "badge": "Bestseller",
       "eggless": true,
       "featured": true,
-      "variants": []
+      "variants": [
+        { "size": "Box of 4", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "brownie-gift-box",
@@ -167,7 +218,10 @@
       "badge": "Gift Ready",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "variants": [
+        { "size": "Box of 4", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "double-chocochip-cookies",
@@ -178,18 +232,40 @@
       "badge": "",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "variants": [
+        { "size": "400gm", "price": null },
+        { "size": "800gm", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "wrapped-cookie-hamper",
       "name": "Individually Wrapped Cookie Gift Box",
       "category": "brownies-cookies",
-      "description": "Box of 6 individually wrapped 100% eggless chocolate cookies—neat for gifting, parties & festive hampers.",
+      "description": "Individually wrapped 100% eggless chocolate cookies—neat for gifting, parties & festive hampers.",
       "image": "images/cookies-gift-box.webp",
       "badge": "Gift Box",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "variants": [
+        { "size": "400gm", "price": null },
+        { "size": "800gm", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
+    },
+    {
+      "id": "chocolate-brookies-box",
+      "name": "Chocolate Brookies",
+      "category": "brookies",
+      "description": "100% eggless brownie-cookie hybrids—crinkle cookie outside with a rich, fudgy brownie centre, baked fresh to order.",
+      "image": "images/chocochip-cookies-stack.webp",
+      "badge": "Menu Classic",
+      "eggless": true,
+      "featured": false,
+      "variants": [
+        { "size": "Box of 6", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "winter-plum-cake",
@@ -200,7 +276,12 @@
       "badge": "Seasonal 5★",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "variants": [
+        { "size": "300gm", "price": null },
+        { "size": "600gm", "price": null },
+        { "size": "1kg", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "ferrero-celebration-cake",
@@ -211,7 +292,12 @@
       "badge": "Custom Order",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "ganacheOption": true,
+      "variants": [
+        { "size": "400gm", "price": null },
+        { "size": "800gm", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "kitkat-ferrero-cake",
@@ -222,7 +308,12 @@
       "badge": "Birthday",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "ganacheOption": true,
+      "variants": [
+        { "size": "400gm", "price": null },
+        { "size": "800gm", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "anniversary-marble-bundt",
@@ -233,7 +324,12 @@
       "badge": "Anniversary",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "ganacheOption": true,
+      "variants": [
+        { "size": "400gm", "price": null },
+        { "size": "800gm", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "chocolate-drizzle-cake",
@@ -244,7 +340,12 @@
       "badge": "Custom Order",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "ganacheOption": true,
+      "variants": [
+        { "size": "400gm", "price": null },
+        { "size": "800gm", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     },
     {
       "id": "heart-chocolate-cake",
@@ -255,7 +356,12 @@
       "badge": "Occasions",
       "eggless": true,
       "featured": false,
-      "variants": []
+      "ganacheOption": true,
+      "variants": [
+        { "size": "400gm", "price": null },
+        { "size": "800gm", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
     }
   ]
 }
