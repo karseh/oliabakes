@@ -273,7 +273,39 @@
       "category": "celebration-seasonal",
       "description": "Seasonal 100% eggless fruit & nut plum cake—praised in our 5-star Google review and baked fresh on pre-order.",
       "image": "images/winter-plum-cake.webp",
-      "badge": "Seasonal 5★",
+      "badge": "Plum Cake · 5★",
+      "eggless": true,
+      "featured": false,
+      "variants": [
+        { "size": "300gm", "price": null },
+        { "size": "600gm", "price": null },
+        { "size": "1kg", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
+    },
+    {
+      "id": "christmas-plum-cake",
+      "name": "Christmas Plum Cake",
+      "category": "celebration-seasonal",
+      "description": "Festive 100% eggless plum cake rich in dried fruits, raisins, glazed cherries, almonds & cashews—lovingly baked fresh for the season.",
+      "image": "images/christmas-plum-cake.webp",
+      "badge": "Plum Cake",
+      "eggless": true,
+      "featured": false,
+      "variants": [
+        { "size": "300gm", "price": null },
+        { "size": "600gm", "price": null },
+        { "size": "1kg", "price": null },
+        { "size": "Custom Sizes Available", "price": null }
+      ]
+    },
+    {
+      "id": "rich-fruity-christmas-plum-cake",
+      "name": "Rich & Fruity Christmas Plum Cake",
+      "category": "celebration-seasonal",
+      "description": "Christmas Special 100% eggless fruit & nut plum cake generously loaded with walnuts, almonds, raisins & glazed dry fruits.",
+      "image": "images/rich-fruity-christmas-cake.webp",
+      "badge": "Plum Cake",
       "eggless": true,
       "featured": false,
       "variants": [

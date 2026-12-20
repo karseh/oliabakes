@@ -198,6 +198,7 @@
       return (
         item.name.toLowerCase().includes(q) ||
         item.description.toLowerCase().includes(q) ||
+        (item.badge || "").toLowerCase().includes(q) ||
         getCategoryLabel(item.category).toLowerCase().includes(q)
       );
     });
