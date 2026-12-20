@@ -511,12 +511,21 @@ summary:focus-visible {
   transform: scale(1.25);
 }
 
+.slide-counter {
+  color: #FAF6F0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0 0.2rem;
+  white-space: nowrap;
+}
+
 .slide-caption-pill {
   position: absolute;
   left: 1rem;
   bottom: 1rem;
   z-index: 3;
-  max-width: calc(100% - 9.5rem);
+  max-width: calc(100% - 7.5rem);
   background: rgba(38, 23, 16, 0.72);
   backdrop-filter: blur(8px);
   color: #FAF6F0;
@@ -526,9 +535,16 @@ summary:focus-visible {
   font-size: 0.84rem;
   font-weight: 600;
   letter-spacing: 0.01em;
+  text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.slide-caption-pill:hover {
+  background: rgba(38, 23, 16, 0.9);
+  border-color: rgba(250, 246, 240, 0.5);
 }
 
 /* Sections & Headers */

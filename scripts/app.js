@@ -346,16 +346,91 @@
       .join("");
   }
 
+  const slideshowCtrl = {
+    goToSlide: null,
+    timerId: null
+  };
+
+  function getSlideshowControls() {
+    if (!elements.slideshow) return { slides: [], dots: [] };
+    return {
+      slides: Array.from(elements.slideshow.querySelectorAll(".hero-slide")),
+      dots: Array.from(elements.slideshow.querySelectorAll(".slide-dot")),
+      counter: elements.slideshow.querySelector(".slide-counter")
+    };
+  }
+
+  function renderSlideshowIndicators(slideCount, dotsContainer) {
+    if (!dotsContainer) return;
+    if (slideCount > 8) {
+      dotsContainer.setAttribute("role", "status");
+      dotsContainer.innerHTML = `<span class="slide-counter">${state.activeSlide + 1} / ${slideCount}</span>`;
+      return;
+    }
+    dotsContainer.setAttribute("role", "tablist");
+    dotsContainer.innerHTML = Array.from({ length: slideCount }, (_, i) => {
+      const active = i === state.activeSlide;
+      return `<button type="button" class="slide-dot${active ? " is-active" : ""}" aria-label="Slide ${i + 1}" aria-selected="${active ? "true" : "false"}"></button>`;
+    }).join("");
+  }
+
+  function syncSlideshowFromMenu(items) {
+    if (!elements.slideshow || !Array.isArray(items) || items.length === 0) return;
+    const track = elements.slideshow.querySelector(".slideshow-track");
+    const dotsContainer = elements.slideshow.querySelector(".slide-dots");
+    if (!track) return;
+
+    // Prioritize lead showcase + newly added Plum Cakes, then auto-append every unique menu image
+    const priorityIds = ["chocolate-swirl-bundt", "christmas-plum-cake", "rich-fruity-christmas-plum-cake"];
+    const ordered = [
+      ...priorityIds.map((id) => items.find((it) => it.id === id)).filter(Boolean),
+      ...items.filter((it) => !priorityIds.includes(it.id))
+    ];
+
+    const seenImages = new Set();
+    const uniqueSlides = [];
+    for (const item of ordered) {
+      if (!item.image || seenImages.has(item.image)) continue;
+      seenImages.add(item.image);
+      uniqueSlides.push(item);
+    }
+    if (uniqueSlides.length === 0) return;
+
+    const currentCaption = getSlideshowControls().slides[state.activeSlide]?.getAttribute("data-caption");
+    track.innerHTML = uniqueSlides
+      .map((item, i) => {
+        const isFirst = i === 0;
+        const imgAttrs = isFirst ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
+        return `
+          <figure class="hero-slide" data-caption="${escapeHtml(item.name)}" data-href="bakes/${encodeURIComponent(item.id)}/">
+            <img src="${escapeHtml(item.image)}"
+                 alt="Eggless ${escapeHtml(item.name)} — Olia Bakes Delhi"
+                 ${imgAttrs} />
+          </figure>
+        `;
+      })
+      .join("");
+
+    const matchedIndex = currentCaption
+      ? uniqueSlides.findIndex((it) => it.name === currentCaption)
+      : 0;
+    state.activeSlide = matchedIndex >= 0 ? matchedIndex : 0;
+
+    renderSlideshowIndicators(uniqueSlides.length, dotsContainer);
+    if (slideshowCtrl.goToSlide) {
+      slideshowCtrl.goToSlide(state.activeSlide);
+    }
+  }
+
   function initSlideshow() {
     if (!elements.slideshow) return;
-    const slides = Array.from(elements.slideshow.querySelectorAll(".hero-slide"));
-    const dots = Array.from(elements.slideshow.querySelectorAll(".slide-dot"));
     const prevBtn = elements.slideshow.querySelector(".slide-prev");
     const nextBtn = elements.slideshow.querySelector(".slide-next");
-
-    if (slides.length <= 1) return;
+    const dotsContainer = elements.slideshow.querySelector(".slide-dots");
 
     function goToSlide(index) {
+      const { slides, dots, counter } = getSlideshowControls();
+      if (slides.length === 0) return;
       state.activeSlide = (index + slides.length) % slides.length;
       slides.forEach((slide, i) => {
         slide.classList.toggle("is-active", i === state.activeSlide);
@@ -365,26 +440,36 @@
         dot.classList.toggle("is-active", active);
         dot.setAttribute("aria-selected", active ? "true" : "false");
       });
-      const caption = slides[state.activeSlide]?.getAttribute("data-caption");
+      if (counter) {
+        counter.textContent = `${state.activeSlide + 1} / ${slides.length}`;
+      }
+      const activeSlideEl = slides[state.activeSlide];
+      const caption = activeSlideEl?.getAttribute("data-caption");
+      const href = activeSlideEl?.getAttribute("data-href");
       if (caption && elements.slideCaption) {
         elements.slideCaption.textContent = caption;
       }
+      if (href && elements.slideCaption && elements.slideCaption.tagName === "A") {
+        elements.slideCaption.setAttribute("href", href);
+      }
     }
 
-    let timerId = null;
+    slideshowCtrl.goToSlide = goToSlide;
+
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function startAutoplay() {
-      if (reducedMotion || timerId !== null) return;
-      timerId = window.setInterval(() => {
+      const { slides } = getSlideshowControls();
+      if (reducedMotion || slideshowCtrl.timerId !== null || slides.length <= 1) return;
+      slideshowCtrl.timerId = window.setInterval(() => {
         goToSlide(state.activeSlide + 1);
       }, SLIDE_INTERVAL_MS);
     }
 
     function stopAutoplay() {
-      if (timerId !== null) {
-        window.clearInterval(timerId);
-        timerId = null;
+      if (slideshowCtrl.timerId !== null) {
+        window.clearInterval(slideshowCtrl.timerId);
+        slideshowCtrl.timerId = null;
       }
     }
 
@@ -404,19 +489,26 @@
       });
     }
 
-    dots.forEach((dot, i) => {
-      dot.addEventListener("click", () => {
-        stopAutoplay();
-        goToSlide(i);
-        startAutoplay();
+    if (dotsContainer) {
+      dotsContainer.addEventListener("click", (e) => {
+        const dot = e.target.closest(".slide-dot");
+        if (!dot) return;
+        const { dots } = getSlideshowControls();
+        const idx = dots.indexOf(dot);
+        if (idx >= 0) {
+          stopAutoplay();
+          goToSlide(idx);
+          startAutoplay();
+        }
       });
-    });
+    }
 
     elements.slideshow.addEventListener("mouseenter", stopAutoplay);
     elements.slideshow.addEventListener("mouseleave", startAutoplay);
     elements.slideshow.addEventListener("focusin", stopAutoplay);
     elements.slideshow.addEventListener("focusout", startAutoplay);
 
+    goToSlide(state.activeSlide);
     startAutoplay();
   }
 
@@ -567,6 +659,7 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       state.data = await response.json();
       syncGlobalWhatsAppLinks(state.data.config);
+      syncSlideshowFromMenu(state.data.items);
       renderBestsellers();
       renderCategoryTabs();
       renderMenuGrid();
