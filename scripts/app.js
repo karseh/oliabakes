@@ -117,12 +117,14 @@
       ? `<p class="ganache-note">Optional Chocolate Ganache Finish Available</p>`
       : "";
 
+    const detailHref = `bakes/${encodeURIComponent(item.id)}/`;
+
     return `
       <article class="product-card">
-        <div class="product-media">
-          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} — 100% Eggless by Olia Bakes" loading="lazy" decoding="async" />
+        <a href="${detailHref}" class="product-media" aria-label="View ${escapeHtml(item.name)} details">
+          <img src="${escapeHtml(item.image)}" alt="Eggless ${escapeHtml(item.name)} — Olia Bakes Delhi" loading="lazy" decoding="async" />
           ${badgeHtml}
-        </div>
+        </a>
         <div class="product-body">
           <div class="product-meta-row">
             <span class="diet-tag">
@@ -131,7 +133,7 @@
             </span>
             <span class="product-cat-label">${escapeHtml(getCategoryLabel(item.category))}</span>
           </div>
-          <h3 class="product-title">${escapeHtml(item.name)}</h3>
+          <h3 class="product-title"><a href="${detailHref}">${escapeHtml(item.name)}</a></h3>
           <p class="product-desc">${escapeHtml(item.description)}</p>
           ${formatVariantsHtml(item, config)}
           ${ganacheHtml}

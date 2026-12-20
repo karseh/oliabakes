@@ -881,6 +881,12 @@ summary:focus-visible {
   line-height: 1.2;
 }
 
+.product-title a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .product-title {
   font-family: var(--font-serif);
   font-size: 1.38rem;
@@ -1498,6 +1504,77 @@ summary:focus-visible {
   display: none;
 }
 
+/* Individual Product Pages */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb a:hover {
+  color: var(--espresso);
+  text-decoration: underline;
+}
+
+.product-detail-section {
+  padding: 2.2rem 0 4rem;
+}
+
+.product-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.product-detail-media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  background: var(--bg-linen);
+}
+
+.product-detail-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.product-detail-info h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  line-height: 1.1;
+  margin: 0.75rem 0 0.85rem;
+}
+
+.product-detail-desc {
+  font-size: 1.02rem;
+  color: var(--cocoa);
+  margin: 0 0 1.25rem;
+}
+
+.product-detail-specs {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  margin: 1.25rem 0 1.5rem;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+}
+
+.product-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1100px) {
   .bestsellers-grid {
@@ -1522,7 +1599,8 @@ summary:focus-visible {
   .craft-layout,
   .concierge-card,
   .social-proof-grid,
-  .faq-layout {
+  .faq-layout,
+  .product-detail-grid {
     grid-template-columns: 1fr;
   }
 
