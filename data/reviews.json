@@ -2,11 +2,47 @@
   "config": {
     "source": "Google Business Profile",
     "averageRating": 5.0,
-    "totalReviews": 11,
+    "totalReviews": 15,
     "googleMapsUrl": "https://maps.app.goo.gl/nT5dbuDNfiSDZed57",
     "maxDisplayed": 4
   },
   "reviews": [
+    {
+      "id": "rev-arshdeep-gulati-2026-12-20",
+      "author": "Arshdeep Gulati",
+      "rating": 5,
+      "date": "2026-12-20T15:00:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · Food 5/5 · Service 5/5",
+      "text": "Really good cakes. And the owner is really polite as well. We have become regular customers now."
+    },
+    {
+      "id": "rev-navkirat-gulati-2026-12-20",
+      "author": "Navkirat Gulati",
+      "rating": 5,
+      "date": "2026-12-20T14:55:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · Food 5/5 · Service 5/5",
+      "text": "Such yumm cakes, especially the chocochip tea cake. Loved the quality and taste!! Would be ordering moree in future 😋♥️"
+    },
+    {
+      "id": "rev-sakshi-prithak-2026-12-20",
+      "author": "Sakshi prithak",
+      "rating": 5,
+      "date": "2026-12-20T14:50:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Local Guide · With Photo · Food 5/5",
+      "text": "Had a really lovely experience with Olia Cakes! ❤️ The cake was absolutely delicious, fresh and beautifully presented. It tasted just as good as it looked, and everyone loved it. You can tell that a lot of care goes into the quality and presentation. Definitely ordering again for our next celebration! Highly recommended. 🎂💕"
+    },
+    {
+      "id": "rev-namit-namit-2026-12-20",
+      "author": "namit namit",
+      "rating": 5,
+      "date": "2026-12-20T14:00:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · With Photo",
+      "text": "🥮 A Delightful Experience – Absolutely Loved the Marble Cake! Had a wonderful experience with Olia Bakes, and their marble cake deserves a special mention! The cake was absolutely delicious, with a beautiful blend of chocolate and vanilla flavours that complemented each other perfectly. It was soft, moist and fluffy. Every bite was rich, flavourful and simply irresistible. If you're someone who enjoys freshly baked goodies and appreciates a beautifully made cake, this place is definitely worth trying. A big thumbs-up to the team! Keep up the fantastic work. Looking forward to trying more of your delicious cakes. Highly recommended! 👍🎂"
+    },
     {
       "id": "rev-sadia-anwar-2026-12-20",
       "author": "Sadia Anwar",

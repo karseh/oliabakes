@@ -1,11 +1,21 @@
 import fs from "node:fs";
 import path from "node:path";
 
+function writeStepSummary(markdown) {
+  const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+  if (summaryPath) {
+    fs.appendFileSync(summaryPath, `${markdown}\n`, "utf8");
+  }
+}
+
 const apiKey = process.env.GOOGLE_PLACES_API_KEY?.trim();
 const placeId = process.env.GOOGLE_PLACE_ID?.trim();
 
 if (!apiKey || !placeId) {
-  console.log("GOOGLE_PLACES_API_KEY or GOOGLE_PLACE_ID not set; skipping sync.");
+  const missing = [!apiKey && "GOOGLE_PLACES_API_KEY", !placeId && "GOOGLE_PLACE_ID"].filter(Boolean).join(", ");
+  const msg = `Skipped review sync: missing GitHub secret(s) (${missing}).`;
+  console.log(msg);
+  writeStepSummary(`### Google Reviews Sync\n- Status: **Skipped** (${msg})\n- Add \`GOOGLE_PLACES_API_KEY\` and \`GOOGLE_PLACE_ID\` under **Settings → Secrets and variables → Actions** to enable live API polling.`);
   process.exit(0);
 }
 
@@ -65,4 +75,21 @@ existing.reviews = Array.from(byKey.values()).sort(
 );
 
 fs.writeFileSync(reviewsPath, JSON.stringify(existing, null, 2) + "\n", "utf8");
-console.log(`Synced ${existing.reviews.length} reviews (rating ${existing.config.averageRating}, total ${existing.config.totalReviews}).`);
+
+const indexPath = path.resolve("index.html");
+if (fs.existsSync(indexPath)) {
+  const indexHtml = fs.readFileSync(indexPath, "utf8");
+  const ratingStr = Number(existing.config.averageRating || 5).toFixed(1);
+  const countStr = String(existing.config.totalReviews || existing.reviews.length);
+  const updatedHtml = indexHtml.replace(
+    /("ratingValue":\s*")[^"]+("\s*,\s*"reviewCount":\s*")[^"]+(")/,
+    `$1${ratingStr}$2${countStr}$3`
+  );
+  if (updatedHtml !== indexHtml) {
+    fs.writeFileSync(indexPath, updatedHtml, "utf8");
+  }
+}
+
+const summaryMsg = `Synced ${existing.reviews.length} reviews (rating ${existing.config.averageRating}, total ${existing.config.totalReviews}).`;
+console.log(summaryMsg);
+writeStepSummary(`### Google Reviews Sync\n- Status: **Success**\n- ${summaryMsg}`);
