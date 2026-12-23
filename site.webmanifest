@@ -1,0 +1,19 @@
+{
+  "name": "Olia Bakes",
+  "short_name": "Olia Bakes",
+  "icons": [
+    {
+      "src": "/images/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#FAF6F0",
+  "background_color": "#FAF6F0",
+  "display": "standalone"
+}
