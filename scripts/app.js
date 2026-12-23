@@ -42,7 +42,14 @@
   };
 
   function buildWhatsAppUrl(number, message) {
-    return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+    return `https://api.whatsapp.com/send?phone=${number}&text=${encodeURIComponent(message)}`;
+  }
+
+  function buildItemOrderMessage(item) {
+    if (item.defaultOrderSize && item.defaultOrderPrice) {
+      return `Hi Olia Bakes I would like to order Eggless ${item.name} ${item.defaultOrderSize} at INR ${item.defaultOrderPrice}`;
+    }
+    return `Hi Olia Bakes I would like to preorder Eggless ${item.name} Could you share availability and pricing`;
   }
 
   function escapeHtml(str) {
@@ -105,7 +112,7 @@
   }
 
   function renderCard(item, config) {
-    const itemMessage = `Hi Olia Bakes! I'd like to pre-order "${item.name}" (100% eggless). Could you share availability & pricing?`;
+    const itemMessage = buildItemOrderMessage(item);
     const waHref = buildWhatsAppUrl(config.whatsappNumber, itemMessage);
     const badgeHtml = item.badge
       ? `<span class="card-badge">${escapeHtml(item.badge)}</span>`
@@ -151,7 +158,7 @@
                  target="_blank"
                  rel="noopener noreferrer">
                 <span class="wa-icon" aria-hidden="true"></span>
-                Order
+                Order Now
               </a>
             </div>
           </div>
