@@ -2,11 +2,38 @@
   "config": {
     "source": "Google Business Profile",
     "averageRating": 5.0,
-    "totalReviews": 15,
+    "totalReviews": 25,
     "googleMapsUrl": "https://maps.app.goo.gl/nT5dbuDNfiSDZed57",
     "maxDisplayed": 4
   },
   "reviews": [
+    {
+      "id": "rev-nibha-dubey-2026-12-22",
+      "author": "Nibha Dubey",
+      "rating": 5,
+      "date": "2026-12-22T16:25:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · With Photo · Food 5/5",
+      "text": "Delightfully delicious Christmas plum cake. Melting in the mouth. Can't keep it down!🍰🤩🤩😋😋"
+    },
+    {
+      "id": "rev-abhilasha-mishra-2026-12-22",
+      "author": "Abhilasha Mishra",
+      "rating": 5,
+      "date": "2026-12-22T15:25:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · Food 5/5 · Service 5/5",
+      "text": "The cake I ordered was really fresh and delicious. Satisfied with the service ."
+    },
+    {
+      "id": "rev-niti-rastogi-2026-12-22",
+      "author": "Niti Rastogi",
+      "rating": 5,
+      "date": "2026-12-22T04:25:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · Food 5/5 · Service 5/5",
+      "text": "Just had super delicious cakes do not have Words to have describe them so yummy"
+    },
     {
       "id": "rev-arshdeep-gulati-2026-12-20",
       "author": "Arshdeep Gulati",
