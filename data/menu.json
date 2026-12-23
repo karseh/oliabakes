@@ -52,7 +52,7 @@
       "featured": true,
       "ganacheOption": true,
       "defaultOrderSize": "400gm",
-      "defaultOrderPrice": 600,
+      "defaultOrderPrice": 595,
       "variants": [
         { "size": "400gm", "price": null },
         { "size": "800gm", "price": null },
@@ -215,7 +215,7 @@
       "eggless": true,
       "featured": true,
       "defaultOrderSize": "Box of 4",
-      "defaultOrderPrice": 499,
+      "defaultOrderPrice": 800,
       "variants": [
         { "size": "Box of 4", "price": null },
         { "size": "Custom Sizes Available", "price": null }
