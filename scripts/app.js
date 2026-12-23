@@ -454,7 +454,7 @@
       const caption = activeSlideEl?.getAttribute("data-caption");
       const href = activeSlideEl?.getAttribute("data-href");
       if (caption && elements.slideCaption) {
-        elements.slideCaption.textContent = caption;
+        elements.slideCaption.textContent = `${caption} →`;
       }
       if (href && elements.slideCaption && elements.slideCaption.tagName === "A") {
         elements.slideCaption.setAttribute("href", href);
