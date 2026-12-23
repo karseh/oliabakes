@@ -307,10 +307,9 @@
 
     const avg = Number(config.averageRating || 5).toFixed(1);
     const total = Number(config.totalReviews || reviews.length || 1);
-    const reviewWord = total === 1 ? "Review" : "Reviews";
 
     if (elements.reviewsSummaryText) {
-      elements.reviewsSummaryText.textContent = `${config.source || "Google Business Profile"} · ${avg} ★ (${total} ${reviewWord})`;
+      elements.reviewsSummaryText.textContent = `${config.source || "Google Business Profile"} · ${avg} ★`;
     }
     if (elements.heroRatingLabel) {
       elements.heroRatingLabel.textContent = `${avg} on Google`;

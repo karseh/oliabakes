@@ -2,11 +2,47 @@
   "config": {
     "source": "Google Business Profile",
     "averageRating": 5.0,
-    "totalReviews": 25,
-    "googleMapsUrl": "https://maps.app.goo.gl/nT5dbuDNfiSDZed57",
+    "totalReviews": 35,
+    "googleMapsUrl": "https://maps.app.goo.gl/ZbKrY2bQba4Prwa36",
     "maxDisplayed": 4
   },
   "reviews": [
+    {
+      "id": "rev-rohit-shrivastava-2026-12-23",
+      "author": "Rohit Shrivastava",
+      "rating": 5,
+      "date": "2026-12-23T09:00:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · Food 5/5 · Service 5/5",
+      "text": "Highly recommended for anyone looking for quality, taste and perfection."
+    },
+    {
+      "id": "rev-jay-2026-12-23",
+      "author": "Jay",
+      "rating": 5,
+      "date": "2026-12-23T07:50:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Local Guide · Food 5/5 · Service 5/5",
+      "text": "Tasted their Plum Cake. Elegantly Packed. Fresh and Delicious. Totally recommended."
+    },
+    {
+      "id": "rev-deepak-meena-2026-12-23",
+      "author": "Deepak Meena",
+      "rating": 5,
+      "date": "2026-12-23T07:40:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · With Photo · Food 5/5",
+      "text": "Absolutely loved this cake. It had such a lovely homemade taste. The dry fruits on top made it even more special. It felt so fresh and delicious, and honestly, I enjoyed every bite. Would definitely love to order again! ❤️"
+    },
+    {
+      "id": "rev-chandrika-jaitly-2026-12-23",
+      "author": "Chandrika Jaitly",
+      "rating": 5,
+      "date": "2026-12-23T05:45:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Delivery · With Photo · Food 5/5",
+      "text": "Ordered muffins from Olia Bakes, and I must say, the packaging was so beautiful and thoughtfully done that I couldn't resist capturing it in a picture and turning it into a collage! ❤️ The muffins were equally delightful — incredibly soft, spongy, delicious, with just the right amount of sweetness. A wonderful experience from packaging to the last bite! Kudos, Sheena! Keep baking magic! 🌸"
+    },
     {
       "id": "rev-nibha-dubey-2026-12-22",
       "author": "Nibha Dubey",
@@ -26,6 +62,33 @@
       "text": "The cake I ordered was really fresh and delicious. Satisfied with the service ."
     },
     {
+      "id": "rev-swetanka-goswamy-2026-12-22",
+      "author": "swetanka goswamy",
+      "rating": 5,
+      "date": "2026-12-22T09:00:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Verified Repeat Customer · Google Review",
+      "text": "Have ordered cakes from Olia bakes many times and totally impressed by the cakes ..they are soft moist and yummy ..has the perfect balance of sweetness too.. Would love to order more in future too 😍"
+    },
+    {
+      "id": "rev-shipra-koyal-2026-12-22",
+      "author": "Shipra Koyal",
+      "rating": 5,
+      "date": "2026-12-22T08:30:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Local Guide · With Photo · Food 5/5",
+      "text": "The cake was truly amazing! The balance of taste, softness, and sweetness was absolutely perfect. You could tell from the very first bite that it was made with a lot of love and effort. I would definitely love to order again"
+    },
+    {
+      "id": "rev-simta-raj-2026-12-22",
+      "author": "simta raj",
+      "rating": 5,
+      "date": "2026-12-22T08:00:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · With Photo · Food 5/5",
+      "text": "Rich, moist, and generously loaded with soaked dry fruits and warm holiday spices—every slice feels festive and indulgent. I really enjoyed the plum cake which I ordered . Perfectly balanced sweetness that pairs wonderfully with a hot cup of coffee; definitely ordering again!"
+    },
+    {
       "id": "rev-niti-rastogi-2026-12-22",
       "author": "Niti Rastogi",
       "rating": 5,
@@ -33,6 +96,33 @@
       "relativeDate": "Dec 2026",
       "verifiedLabel": "Google Review · Food 5/5 · Service 5/5",
       "text": "Just had super delicious cakes do not have Words to have describe them so yummy"
+    },
+    {
+      "id": "rev-manmeet-kaur-2026-12-21",
+      "author": "MANMEET KAUR",
+      "rating": 5,
+      "date": "2026-12-21T16:00:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Delivery · With Photo · Food 5/5",
+      "text": "Really loved this brownie! Rich, gooey, and loaded with chocolate. So delicious, definitely ordering again! 🍫"
+    },
+    {
+      "id": "rev-bishen-bhalla-2026-12-21",
+      "author": "Bishen Bhalla",
+      "rating": 5,
+      "date": "2026-12-21T15:30:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Delivery · Food 5/5 · Eggless, yet delicious!",
+      "text": "I ordered the Eggless Chocolate Cake from Olia Bakes while I was in Delhi. The cake was delicious and very well prepared. I had some left over for the next day and the cake maintained its texture and softness. Highly recommend Olia Bakes!!"
+    },
+    {
+      "id": "rev-madhu-2026-12-21",
+      "author": "Madhu",
+      "rating": 5,
+      "date": "2026-12-21T15:15:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · With Photo · Food 5/5",
+      "text": "Cake was delicious,ever in my family loved it !!!!!to yummy and fresh"
     },
     {
       "id": "rev-arshdeep-gulati-2026-12-20",
@@ -105,6 +195,33 @@
       "relativeDate": "Dec 2026",
       "verifiedLabel": "Google Review · With Photo",
       "text": "The chocolate brownie I ordered was absolutely delicious!!!!! The taste was excellent, with a perfectly gooey and rich texture. The packaging was very impressive, and the delivery was prompt and hassle-free. Truly a delightful experience. Highly recommended!!!!!!"
+    },
+    {
+      "id": "rev-sindura-thukral-2026-12-19",
+      "author": "Sindura Thukral",
+      "rating": 5,
+      "date": "2026-12-19T07:25:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · Food 5/5 · Service 5/5",
+      "text": "I simply adore Olia Bakes for their delectable cakes and consistent taste, the baker is very courteous, creative, flexible and customises to one's liking. I have ordered many cakes, especially for birthday parties, homecoming and welcoming people. Olia has never let me down ! I have recommended Olia to many of my friends too...Fantastic food and wonderful service ! Keep up the good work...."
+    },
+    {
+      "id": "rev-vinita-bahal-2026-12-19",
+      "author": "Vinita Bahal",
+      "rating": 5,
+      "date": "2026-12-19T07:10:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Delivery · Food 5/5 · Service 5/5",
+      "text": "Absolutely delicious cake…. taste lasts in the mouth for a long time….. repeat orders a must"
+    },
+    {
+      "id": "rev-prachi-yadav-2026-12-19",
+      "author": "Prachi Yadav",
+      "rating": 5,
+      "date": "2026-12-19T07:05:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Take out · With Photo · Food 5/5",
+      "text": "The cake I ordered was \" CHOCO CHIP TEA CAKE \" and it was just awesomeee with perfect level of sugar and choco chips it was really to yum and delicious.💕⭐ Also loved the way the packed there bakes it was looking fabulous 💌 So thank youuuiew so much olia bakes~~"
     },
     {
       "id": "rev-anjali-chaturvedi-2026-12-19",
