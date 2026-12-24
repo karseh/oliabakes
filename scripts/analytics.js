@@ -1,10 +1,17 @@
 (() => {
   function track(eventName, params = {}) {
-    if (typeof window.gtag !== "function") return;
-    window.gtag("event", eventName, {
-      page_path: window.location.pathname,
-      ...params
-    });
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, {
+        page_path: window.location.pathname,
+        ...params
+      });
+    }
+    if (typeof window.clarity === "function") {
+      if (params.item_name) {
+        window.clarity("set", "last_bake_interest", String(params.item_name));
+      }
+      window.clarity("event", eventName);
+    }
   }
 
   function getPlacement(el) {
