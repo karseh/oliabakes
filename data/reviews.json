@@ -2,11 +2,74 @@
   "config": {
     "source": "Google Business Profile",
     "averageRating": 5.0,
-    "totalReviews": 35,
-    "googleMapsUrl": "https://maps.app.goo.gl/ZbKrY2bQba4Prwa36",
+    "totalReviews": 45,
+    "googleMapsUrl": "https://maps.app.goo.gl/cQvXvjM3hAV7FFL6A",
     "maxDisplayed": 4
   },
   "reviews": [
+    {
+      "id": "rev-ruchika-parcha-2026-12-24",
+      "author": "ruchika parcha",
+      "rating": 5,
+      "date": "2026-12-24T15:45:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Delivery · With Photo · Food 5/5 · Service 5/5",
+      "text": "Absolute 5/5! Rich, moist, and packed with nuts and dried fruit easily one of the best plum cakes we’ve had. High praise coming from my chef husband, who rarely gets impressed by store bought or bakery cakes and Yes! Loved the packaging."
+    },
+    {
+      "id": "rev-dr-ashish-ray-2026-12-24",
+      "author": "Dr. Ashish Ray",
+      "rating": 5,
+      "date": "2026-12-24T14:45:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Delivery · Service 5/5 · Google Maps",
+      "text": "Treated ourselves with Olia Bakes Christmas Cake. Delivery was on time, the cake was very neatly packed. It was very flavorful, with plenty of nuts and dry fruits. We enjoyed it with our evening cup of coffee."
+    },
+    {
+      "id": "rev-pravin-kumar-pandey-2026-12-24",
+      "author": "Pravin Kumar Pandey",
+      "rating": 5,
+      "date": "2026-12-24T04:45:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Delivery · Food 5/5 · Service 5/5",
+      "text": "Absolutely delicious plum cake! Soft, moist, and packed with a generous mix of well-soaked dry fruits and aromatic spices. The sweetness is just right, making every bite a treat. Freshly baked on order, with great attention to taste and quality. My kids loved it, and it was a big hit with the entire family. Definitely worth trying!"
+    },
+    {
+      "id": "rev-mukta-kumari-2026-12-24",
+      "author": "Mukta Kumari",
+      "rating": 5,
+      "date": "2026-12-24T02:45:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · Food 5/5",
+      "text": "Plum cake taste was really tasty , it was so soft and melted in mouth. It was rich, fruity,soft and spunjy."
+    },
+    {
+      "id": "rev-vinita-kambiri-2026-12-23",
+      "author": "Vinita Kambiri",
+      "rating": 5,
+      "date": "2026-12-23T19:45:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Delivery · Verified Repeat Customer · Food 5/5 · Service 5/5",
+      "text": "The chocolate walnut cake and plum cake are to die for, especially for Christmas and other celebrations. The ingredients are fresh, the quality is top-notch. And the cakes are always super delicious. I regularly order and they get it just right every time. Best part is that they stay fresh and yummy for several days and not stale unlike other store bought ones. Highly recommend."
+    },
+    {
+      "id": "rev-kriti-kambiri-2026-12-23",
+      "author": "Kriti Kambiri",
+      "rating": 5,
+      "date": "2026-12-23T18:45:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · Food 5/5 · Service 5/5",
+      "text": "Olia Bakes is the BEST homegrown brand for cakes. Super soft, super delicious, and catered just to your liking. The best part is that it’s a woman-run small business, led by an amazing baker who truly has god’s gift of the chocolate touch. And she really listens to your needs and taste and delivers as per your personal preference. She is super fast and the baked goodies are almost SINFULLY good. MUST EAT! MUST ORDER!"
+    },
+    {
+      "id": "rev-ruchi-chaudhary-2026-12-23",
+      "author": "ruchi chaudhary",
+      "rating": 5,
+      "date": "2026-12-23T17:45:00Z",
+      "relativeDate": "Dec 2026",
+      "verifiedLabel": "Google Review · With Photo",
+      "text": "Recently ordered a cake, ingredients used are fresh and taste turned out to be exactly what I wanted. Didn't took much time to deliver as compared to different bakeries. I would highly recommend olia bakes to someone who gives priority to taste."
+    },
     {
       "id": "rev-rohit-shrivastava-2026-12-23",
       "author": "Rohit Shrivastava",
