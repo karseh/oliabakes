@@ -70,6 +70,15 @@
       return;
     }
 
+    const upsellBtn = target.closest("[data-upsell-add]");
+    if (upsellBtn) {
+      track("upsell_item_add", {
+        item_id: upsellBtn.getAttribute("data-upsell-add") || "",
+        placement: "drawer_pairing"
+      });
+      return;
+    }
+
     const catBtn = target.closest(".cat-tab");
     if (catBtn) {
       track("menu_category_select", {

@@ -2472,3 +2472,94 @@ summary:focus-visible {
   color: var(--border);
   cursor: default;
 }
+
+/* Drawer Companion Pairings */
+.basket-upsell {
+  border-top: 1px solid var(--border);
+  padding-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.basket-upsell[hidden] {
+  display: none;
+}
+
+.basket-upsell-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.basket-upsell-head .eyebrow {
+  margin: 0;
+}
+
+.basket-upsell-note {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.basket-upsell-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.basket-upsell-row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.basket-upsell-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.basket-upsell-info {
+  min-width: 0;
+}
+
+.basket-upsell-title {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--espresso);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.basket-upsell-meta {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.basket-upsell-btn {
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-ivory);
+  color: var(--espresso);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.basket-upsell-btn:hover {
+  border-color: var(--gold);
+  background: var(--gold-light);
+}
