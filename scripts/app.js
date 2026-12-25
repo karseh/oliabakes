@@ -338,11 +338,191 @@
     return { config, showPrices, lines, totalQty, subtotal, hasPricedItems, hasUnpricedItems };
   }
 
-  function formatDisplayDate(isoDate) {
-    if (!isoDate) return "";
-    const parsed = new Date(`${isoDate}T00:00:00`);
-    if (Number.isNaN(parsed.getTime())) return isoDate;
+  function toIsoDate(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function formatDisplayDate(raw) {
+    if (!raw) return "";
+    const parsed = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? new Date(`${raw}T00:00:00`) : new Date(raw);
+    if (Number.isNaN(parsed.getTime())) return raw;
     return parsed.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  }
+
+  function getSelectedDateText(inputEl) {
+    if (!inputEl) return "";
+    return formatDisplayDate(inputEl.dataset.isoDate || inputEl.value.trim());
+  }
+
+  function initDatePickers() {
+    const inputs = Array.from(document.querySelectorAll("[data-date-picker]"));
+    if (inputs.length === 0) return;
+
+    const now = new Date();
+    const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let activePopover = null;
+    let activeInput = null;
+
+    function closeActivePicker() {
+      if (activePopover) {
+        activePopover.remove();
+        activePopover = null;
+      }
+      if (activeInput) {
+        activeInput.setAttribute("aria-expanded", "false");
+        activeInput = null;
+      }
+    }
+
+    function setPickerDate(inputEl, isoValue) {
+      inputEl.dataset.isoDate = isoValue || "";
+      inputEl.value = isoValue ? formatDisplayDate(isoValue) : "";
+      inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    function renderPopover(inputEl, viewYear, viewMonth) {
+      const wrap = inputEl.closest(".date-input-wrap");
+      if (!wrap) return;
+      if (activePopover) activePopover.remove();
+
+      const popover = document.createElement("div");
+      popover.className = "date-popover";
+      popover.setAttribute("role", "dialog");
+      popover.setAttribute("aria-label", "Choose preferred date");
+
+      const firstDay = new Date(viewYear, viewMonth, 1);
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const leadingBlanks = (firstDay.getDay() + 6) % 7; // Monday-first calendar
+      const monthTitle = firstDay.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+      const canGoPrev =
+        viewYear > todayMidnight.getFullYear() ||
+        (viewYear === todayMidnight.getFullYear() && viewMonth > todayMidnight.getMonth());
+
+      const tomorrow = new Date(todayMidnight);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const twoDays = new Date(todayMidnight);
+      twoDays.setDate(twoDays.getDate() + 2);
+
+      const selectedIso = inputEl.dataset.isoDate || "";
+      const todayIso = toIsoDate(todayMidnight);
+      const dayCells = [];
+      for (let b = 0; b < leadingBlanks; b += 1) {
+        dayCells.push("<span></span>");
+      }
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const cellDate = new Date(viewYear, viewMonth, day);
+        const iso = toIsoDate(cellDate);
+        const disabled = cellDate < todayMidnight ? " disabled" : "";
+        const classes = ["date-day-btn"];
+        if (iso === todayIso) classes.push("is-today");
+        if (iso === selectedIso) classes.push("is-selected");
+        dayCells.push(
+          `<button type="button" class="${classes.join(" ")}" data-cal-date="${iso}"${disabled}>${day}</button>`
+        );
+      }
+
+      popover.innerHTML = `
+        <div class="date-quick-row">
+          <button type="button" class="date-quick-btn" data-cal-date="${toIsoDate(tomorrow)}">Tomorrow</button>
+          <button type="button" class="date-quick-btn" data-cal-date="${toIsoDate(twoDays)}">In 2 Days</button>
+          <button type="button" class="date-quick-btn" data-cal-clear>Clear</button>
+        </div>
+        <div class="date-cal-head">
+          <button type="button" class="date-nav-btn" data-cal-nav="-1" aria-label="Previous month"${canGoPrev ? "" : " disabled"}>‹</button>
+          <span class="date-cal-title">${escapeHtml(monthTitle)}</span>
+          <button type="button" class="date-nav-btn" data-cal-nav="1" aria-label="Next month">›</button>
+        </div>
+        <div class="date-cal-weekdays">
+          <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+        </div>
+        <div class="date-cal-grid">${dayCells.join("")}</div>
+      `;
+
+      const rect = wrap.getBoundingClientRect();
+      document.body.appendChild(popover);
+      const popWidth = popover.offsetWidth || 286;
+      const popHeight = popover.offsetHeight || 310;
+      const left = Math.max(12, Math.min(rect.left, window.innerWidth - popWidth - 12));
+      const spaceBelow = window.innerHeight - rect.bottom - 12;
+      const spaceAbove = rect.top - 12;
+      const top =
+        spaceBelow >= popHeight || spaceBelow >= spaceAbove
+          ? Math.min(rect.bottom + 6, window.innerHeight - popHeight - 12)
+          : Math.max(12, rect.top - popHeight - 6);
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+
+      popover.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const dateBtn = ev.target.closest("[data-cal-date]");
+        if (dateBtn) {
+          setPickerDate(inputEl, dateBtn.getAttribute("data-cal-date"));
+          closeActivePicker();
+          return;
+        }
+        if (ev.target.closest("[data-cal-clear]")) {
+          setPickerDate(inputEl, "");
+          closeActivePicker();
+          return;
+        }
+        const navBtn = ev.target.closest("[data-cal-nav]");
+        if (navBtn) {
+          const delta = Number(navBtn.getAttribute("data-cal-nav")) || 0;
+          const next = new Date(viewYear, viewMonth + delta, 1);
+          renderPopover(inputEl, next.getFullYear(), next.getMonth());
+        }
+      });
+
+      activePopover = popover;
+      activeInput = inputEl;
+      inputEl.setAttribute("aria-expanded", "true");
+    }
+
+    inputs.forEach((inputEl) => {
+      const wrap = inputEl.closest(".date-input-wrap");
+      if (!wrap) return;
+      inputEl.setAttribute("aria-haspopup", "dialog");
+      inputEl.setAttribute("aria-expanded", "false");
+
+      wrap.addEventListener("click", (ev) => {
+        if (ev.target.closest(".date-popover")) return;
+        ev.stopPropagation();
+        if (activeInput === inputEl) {
+          closeActivePicker();
+          return;
+        }
+        const seed = inputEl.dataset.isoDate ? new Date(`${inputEl.dataset.isoDate}T00:00:00`) : todayMidnight;
+        const base = Number.isNaN(seed.getTime()) ? todayMidnight : seed;
+        renderPopover(inputEl, base.getFullYear(), base.getMonth());
+      });
+    });
+
+    document.addEventListener("click", (ev) => {
+      if (activePopover && !ev.target.closest(".date-input-wrap") && !ev.target.closest(".date-popover")) {
+        closeActivePicker();
+      }
+    });
+
+    const drawerBody = elements.basketDrawer?.querySelector(".basket-drawer-body");
+    if (drawerBody) {
+      drawerBody.addEventListener("scroll", closeActivePicker);
+    }
+    window.addEventListener("resize", closeActivePicker);
+    state.closeDatePicker = closeActivePicker;
+
+    document.addEventListener(
+      "keydown",
+      (ev) => {
+        if (ev.key === "Escape" && activePopover) {
+          ev.stopPropagation();
+          closeActivePicker();
+        }
+      },
+      true
+    );
   }
 
   function buildBasketWhatsAppMessage(summary) {
@@ -364,7 +544,7 @@
       ...itemLines
     ];
 
-    const dateVal = formatDisplayDate(elements.basketDate?.value);
+    const dateVal = getSelectedDateText(elements.basketDate);
     const areaVal = elements.basketArea?.value.trim();
     const notesVal = elements.basketNotes?.value.trim();
     const detailLines = [];
@@ -552,6 +732,7 @@
 
   function closeBasketDrawer() {
     if (!elements.basketDrawer || !elements.basketBackdrop || !state.isDrawerOpen) return;
+    if (typeof state.closeDatePicker === "function") state.closeDatePicker();
     elements.basketBackdrop.classList.remove("is-open");
     elements.basketDrawer.classList.remove("is-open");
     elements.basketDrawer.setAttribute("aria-hidden", "true");
@@ -822,7 +1003,7 @@
   function buildConciergeMessage() {
     const occasion = document.getElementById("order-occasion")?.value || "Pre-Order";
     const item = elements.orderItemInput?.value.trim() || "Assorted Tea Cakes / Muffins";
-    const dateVal = document.getElementById("order-date")?.value;
+    const dateVal = getSelectedDateText(document.getElementById("order-date"));
     const area = document.getElementById("order-area")?.value.trim() || "New Delhi";
     const notes = document.getElementById("order-notes")?.value.trim();
 
@@ -1059,6 +1240,7 @@
     }
 
     initSlideshow();
+    initDatePickers();
     updateConciergePreview();
     bindEvents();
     loadMenu();

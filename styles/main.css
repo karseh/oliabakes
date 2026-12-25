@@ -2284,3 +2284,151 @@ summary:focus-visible {
     text-align: right;
   }
 }
+
+/* Custom Cross-Browser Calendar Date Picker */
+.date-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.date-picker-input {
+  width: 100%;
+  padding-right: 2.3rem !important;
+  cursor: pointer;
+  background-color: var(--bg-card) !important;
+}
+
+.date-picker-icon {
+  position: absolute;
+  right: 0.55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--cocoa);
+  padding: 0.25rem;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.date-popover {
+  position: fixed;
+  z-index: 220;
+  width: min(286px, calc(100vw - 2.4rem));
+  background: var(--bg-ivory);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 40px rgba(38, 23, 16, 0.24);
+  padding: 0.8rem;
+}
+
+.date-popover[hidden] {
+  display: none;
+}
+
+.date-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--bg-linen);
+}
+
+.date-quick-btn {
+  padding: 0.24rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--espresso);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.date-quick-btn:hover {
+  border-color: var(--gold);
+  background: var(--gold-light);
+}
+
+.date-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.date-cal-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+.date-nav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--espresso);
+  font-size: 0.95rem;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.date-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.date-cal-weekdays,
+.date-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+.date-cal-weekdays span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0.2rem 0;
+}
+
+.date-day-btn {
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--espresso);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.date-day-btn:hover:not(:disabled):not(.is-selected) {
+  background: var(--bg-linen);
+}
+
+.date-day-btn.is-today:not(.is-selected) {
+  border-color: var(--gold);
+  font-weight: 700;
+}
+
+.date-day-btn.is-selected {
+  background: var(--espresso);
+  color: var(--bg-ivory);
+  font-weight: 700;
+}
+
+.date-day-btn:disabled {
+  color: var(--border);
+  cursor: default;
+}
