@@ -1128,6 +1128,20 @@ summary:focus-visible {
   color: var(--muted);
 }
 
+.concierge-highlights {
+  display: grid;
+  gap: 0.65rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--cocoa);
+  font-weight: 500;
+}
+
+.concierge-highlights .trust-item {
+  align-items: flex-start;
+}
+
 .phone-row {
   display: flex;
   flex-wrap: wrap;
