@@ -127,25 +127,11 @@
     return `<span class="price-note">${escapeHtml(config.priceHiddenLabel)}</span>`;
   }
 
-  function formatGanacheCardNote(item, config) {
+  function formatGanacheCardNote(item) {
     if (item.ganacheIncluded) {
       return '<p class="ganache-note">Includes Rich Chocolate Ganache Finish</p>';
     }
     if (!item.ganacheOption) return "";
-
-    if (config.showPrices && Array.isArray(item.variants)) {
-      const fees = [
-        ...new Set(
-          item.variants
-            .map((v) => v.ganachePrice)
-            .filter((p) => typeof p === "number" && !Number.isNaN(p))
-        )
-      ];
-      if (fees.length > 0) {
-        const feeText = fees.map((f) => `+${formatCurrency(f, config)}`).join(" / ");
-        return `<p class="ganache-note">Optional Chocolate Ganache (${escapeHtml(feeText)})</p>`;
-      }
-    }
     return '<p class="ganache-note">Optional Chocolate Ganache Finish Available</p>';
   }
 
@@ -156,7 +142,7 @@
     const isAdded = state.basket.has(item.id);
     const addBtnClass = isAdded ? "btn-inquiry-toggle is-added" : "btn-inquiry-toggle";
     const addBtnLabel = isAdded ? "Added ✓" : "+ Add";
-    const ganacheHtml = formatGanacheCardNote(item, config);
+    const ganacheHtml = formatGanacheCardNote(item);
 
     const detailHref = `bakes/${encodeURIComponent(item.id)}/`;
 
