@@ -20,6 +20,7 @@
     if (el.closest(".mobile-sticky-bar")) return "mobile_sticky";
     if (el.closest(".hero")) return "hero";
     if (el.closest(".quick-menu-card")) return "quick_menu";
+    if (el.closest(".basket-drawer")) return "inquiry_drawer";
     if (el.closest(".inquiry-bar")) return "inquiry_bar";
     if (el.closest(".product-card")) return "menu_card";
     if (el.closest(".product-detail-info")) return "product_detail";
@@ -28,6 +29,9 @@
   }
 
   function extractCakeName(anchor) {
+    const basketItems = anchor.getAttribute("data-basket-items");
+    if (basketItems) return basketItems.slice(0, 90);
+
     const cardTitle = anchor.closest(".product-card")?.querySelector(".product-title")?.textContent?.trim();
     if (cardTitle) return cardTitle;
 

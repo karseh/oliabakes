@@ -54,9 +54,20 @@
       "defaultOrderSize": "400gm",
       "defaultOrderPrice": 595,
       "variants": [
-        { "size": "400gm", "price": null },
-        { "size": "800gm", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "400gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "800gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -72,9 +83,20 @@
       "defaultOrderSize": "400gm",
       "defaultOrderPrice": 525,
       "variants": [
-        { "size": "400gm", "price": null },
-        { "size": "800gm", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "400gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "800gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -90,9 +112,20 @@
       "defaultOrderSize": "400gm",
       "defaultOrderPrice": 475,
       "variants": [
-        { "size": "400gm", "price": null },
-        { "size": "800gm", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "400gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "800gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -108,9 +141,20 @@
       "defaultOrderSize": "400gm",
       "defaultOrderPrice": 450,
       "variants": [
-        { "size": "400gm", "price": null },
-        { "size": "800gm", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "400gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "800gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -124,9 +168,20 @@
       "featured": false,
       "ganacheOption": true,
       "variants": [
-        { "size": "400gm", "price": null },
-        { "size": "800gm", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "400gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "800gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -140,9 +195,20 @@
       "featured": false,
       "ganacheOption": true,
       "variants": [
-        { "size": "400gm", "price": null },
-        { "size": "800gm", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "400gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "800gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -156,9 +222,20 @@
       "featured": true,
       "ganacheOption": true,
       "variants": [
-        { "size": "400gm", "price": null },
-        { "size": "800gm", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "400gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "800gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -173,8 +250,14 @@
       "defaultOrderSize": "Box of 6",
       "defaultOrderPrice": 550,
       "variants": [
-        { "size": "Box of 6", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "Box of 6",
+          "price": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -187,8 +270,14 @@
       "eggless": true,
       "featured": false,
       "variants": [
-        { "size": "Box of 6", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "Box of 6",
+          "price": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -201,8 +290,14 @@
       "eggless": true,
       "featured": false,
       "variants": [
-        { "size": "Box of 6", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "Box of 6",
+          "price": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -217,8 +312,14 @@
       "defaultOrderSize": "Box of 4",
       "defaultOrderPrice": 800,
       "variants": [
-        { "size": "Box of 4", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "Box of 4",
+          "price": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -231,8 +332,14 @@
       "eggless": true,
       "featured": false,
       "variants": [
-        { "size": "Box of 4", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "Box of 4",
+          "price": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -247,8 +354,14 @@
       "defaultOrderSize": "Box of 6",
       "defaultOrderPrice": 450,
       "variants": [
-        { "size": "Box of 6", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "Box of 6",
+          "price": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -261,9 +374,18 @@
       "eggless": true,
       "featured": false,
       "variants": [
-        { "size": "400gm", "price": null },
-        { "size": "800gm", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "400gm",
+          "price": null
+        },
+        {
+          "size": "800gm",
+          "price": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -278,8 +400,14 @@
       "defaultOrderSize": "Box of 6",
       "defaultOrderPrice": 450,
       "variants": [
-        { "size": "Box of 6", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "Box of 6",
+          "price": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -294,10 +422,22 @@
       "defaultOrderSize": "300gm",
       "defaultOrderPrice": 549,
       "variants": [
-        { "size": "300gm", "price": null },
-        { "size": "600gm", "price": null },
-        { "size": "1kg", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "300gm",
+          "price": null
+        },
+        {
+          "size": "600gm",
+          "price": null
+        },
+        {
+          "size": "1kg",
+          "price": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -310,10 +450,22 @@
       "eggless": true,
       "featured": false,
       "variants": [
-        { "size": "300gm", "price": null },
-        { "size": "600gm", "price": null },
-        { "size": "1kg", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "300gm",
+          "price": null
+        },
+        {
+          "size": "600gm",
+          "price": null
+        },
+        {
+          "size": "1kg",
+          "price": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -326,10 +478,22 @@
       "eggless": true,
       "featured": false,
       "variants": [
-        { "size": "300gm", "price": null },
-        { "size": "600gm", "price": null },
-        { "size": "1kg", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "300gm",
+          "price": null
+        },
+        {
+          "size": "600gm",
+          "price": null
+        },
+        {
+          "size": "1kg",
+          "price": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -343,9 +507,20 @@
       "featured": false,
       "ganacheOption": true,
       "variants": [
-        { "size": "400gm", "price": null },
-        { "size": "800gm", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "400gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "800gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -359,9 +534,20 @@
       "featured": false,
       "ganacheOption": true,
       "variants": [
-        { "size": "400gm", "price": null },
-        { "size": "800gm", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "400gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "800gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -375,9 +561,20 @@
       "featured": false,
       "ganacheOption": true,
       "variants": [
-        { "size": "400gm", "price": null },
-        { "size": "800gm", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "400gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "800gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -391,9 +588,20 @@
       "featured": false,
       "ganacheOption": true,
       "variants": [
-        { "size": "400gm", "price": null },
-        { "size": "800gm", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "400gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "800gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     },
     {
@@ -407,9 +615,20 @@
       "featured": false,
       "ganacheOption": true,
       "variants": [
-        { "size": "400gm", "price": null },
-        { "size": "800gm", "price": null },
-        { "size": "Custom Sizes Available", "price": null }
+        {
+          "size": "400gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "800gm",
+          "price": null,
+          "ganachePrice": null
+        },
+        {
+          "size": "Custom Sizes Available",
+          "price": null
+        }
       ]
     }
   ]

@@ -51,7 +51,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles/main.css?v=20261224g" />
+  <link rel="stylesheet" href="styles/main.css?v=20261224i" />
 
   <!-- Structured Data: Local Bakery -->
   <script type="application/ld+json">
@@ -462,25 +462,6 @@
           </div>
         </div>
 
-        <div class="inquiry-bag-bar" id="inquiry-bar" hidden aria-live="polite">
-          <div class="inquiry-bag-info">
-            <strong id="inquiry-count-label">0 bakes selected</strong>
-            <span id="inquiry-items-summary"></span>
-          </div>
-          <div class="inquiry-bag-actions">
-            <a href="#"
-               id="inquiry-whatsapp-btn"
-               class="btn btn-whatsapp btn-sm"
-               target="_blank"
-               rel="noopener noreferrer">
-              <span class="wa-icon" aria-hidden="true"></span>
-              Send Inquiry on WhatsApp
-            </a>
-            <a href="#custom-order" class="btn btn-outline btn-sm">Add Date &amp; Notes</a>
-            <button type="button" class="btn-clear-bag" id="inquiry-clear-btn">Clear</button>
-          </div>
-        </div>
-
         <div class="menu-grid" id="menu-grid" aria-live="polite">
           <!-- Populated dynamically from data/menu.json -->
         </div>
@@ -817,6 +798,83 @@
     </div>
   </footer>
 
+  <!-- Floating Pre-Order Selection Trigger -->
+  <button type="button"
+          class="basket-fab"
+          id="basket-fab"
+          hidden
+          aria-haspopup="dialog"
+          aria-controls="basket-drawer"
+          aria-expanded="false">
+    <span class="basket-fab-dot" aria-hidden="true"></span>
+    <span id="basket-fab-label">0 Bakes · View List</span>
+    <span class="basket-fab-arrow" aria-hidden="true">→</span>
+  </button>
+
+  <!-- Right-Hand Slide-Over Inquiry Drawer -->
+  <div class="basket-backdrop" id="basket-backdrop" hidden></div>
+  <aside class="basket-drawer"
+         id="basket-drawer"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="basket-drawer-title"
+         aria-hidden="true"
+         hidden>
+    <div class="basket-drawer-head">
+      <div>
+        <span class="eyebrow">WhatsApp Pre-Order</span>
+        <h2 id="basket-drawer-title">Your Selection (<span id="basket-drawer-count">0</span>)</h2>
+      </div>
+      <button type="button" class="basket-close-btn" id="basket-close-btn" aria-label="Close selection drawer">×</button>
+    </div>
+
+    <div class="basket-drawer-body">
+      <div class="basket-items" id="basket-items">
+        <!-- Populated dynamically from state.basket -->
+      </div>
+
+      <div class="basket-notes-card" id="basket-notes-card" hidden>
+        <div class="basket-notes-row">
+          <div class="form-field">
+            <label for="basket-date">Preferred Date</label>
+            <input type="date" id="basket-date" />
+          </div>
+          <div class="form-field">
+            <label for="basket-area">Delivery Area (Delhi / NCR)</label>
+            <input type="text" id="basket-area" placeholder="e.g. Vasant Kunj, Gurugram" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="basket-notes">Notes &amp; Customisation</label>
+          <textarea id="basket-notes" rows="2" placeholder="Less sweet, birthday topper, gift box message, custom weight..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="basket-drawer-footer" id="basket-drawer-footer">
+      <div class="basket-total-row" id="basket-total-row">
+        <span class="basket-total-label" id="basket-total-label">Pre-Order Summary</span>
+        <strong class="basket-total-value" id="basket-total-value">Pricing confirmed on WhatsApp</strong>
+      </div>
+      <p class="basket-total-sub" id="basket-total-sub" hidden></p>
+
+      <a href="#"
+         id="basket-wa-btn"
+         class="btn btn-whatsapp btn-block"
+         target="_blank"
+         rel="noopener noreferrer">
+        <span class="wa-icon" aria-hidden="true"></span>
+        Send Inquiry on WhatsApp
+      </a>
+
+      <div class="basket-footer-links">
+        <button type="button" class="basket-text-btn" id="basket-continue-btn">+ Continue Browsing</button>
+        <button type="button" class="basket-text-btn is-muted" id="basket-clear-btn">Clear List</button>
+      </div>
+    </div>
+  </aside>
+
   <!-- Mobile Sticky Conversion Bar -->
   <div class="mobile-sticky-bar" role="region" aria-label="Quick order actions">
     <a href="#menu" class="sticky-menu-btn">View Menu</a>
@@ -830,7 +888,7 @@
     </a>
   </div>
 
-  <script src="scripts/analytics.js?v=20261224b" defer></script>
-  <script src="scripts/app.js?v=20261223c" defer></script>
+  <script src="scripts/analytics.js?v=20261224c" defer></script>
+  <script src="scripts/app.js?v=20261224i" defer></script>
 </body>
 </html>
