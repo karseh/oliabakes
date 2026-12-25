@@ -11,9 +11,9 @@ const { config, categories, items } = menu;
 const itemsById = new Map(items.map((item) => [item.id, item]));
 const categoryLabelById = new Map(categories.map((cat) => [cat.id, cat.label]));
 
-const CSS_VERSION = "20261225c";
+const CSS_VERSION = "20261225d";
 const ANALYTICS_VERSION = "20261224d";
-const APP_VERSION = "20261225c";
+const APP_VERSION = "20261225d";
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -151,12 +151,12 @@ function buildDetailGanacheHtml(item) {
       : item.ganachePrice;
   const suffix =
     config.showPrices && typeof gPrice === "number" && !Number.isNaN(gPrice)
-      ? ` (+${formatCurrency(gPrice)})`
+      ? ` <span class="price-nowrap">(+${escapeHtml(formatCurrency(gPrice))})</span>`
       : "";
   return `
             <label class="detail-ganache-opt" id="detail-ganache-opt"${isCustom ? " hidden" : ""}>
               <input type="checkbox" id="detail-ganache-checkbox" />
-              <span id="detail-ganache-label">Add Chocolate Ganache Finish${escapeHtml(suffix)}</span>
+              <span id="detail-ganache-label">Add Chocolate Ganache Finish${suffix}</span>
             </label>`;
 }
 

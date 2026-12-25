@@ -2256,6 +2256,11 @@ summary:focus-visible {
 .basket-ganache-opt input {
   accent-color: var(--espresso);
   cursor: pointer;
+  flex-shrink: 0;
+}
+
+.price-nowrap {
+  white-space: nowrap;
 }
 
 .basket-item-bottom {

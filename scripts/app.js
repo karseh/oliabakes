@@ -135,7 +135,7 @@
               </div>
               <div class="form-field">
                 <label for="basket-area">Delivery Area (Delhi / NCR)</label>
-                <input type="text" id="basket-area" placeholder="e.g. Vasant Kunj, Gurugram" />
+                <input type="text" id="basket-area" placeholder="e.g. Vasant Kunj" />
               </div>
             </div>
 
@@ -823,11 +823,13 @@
         } else if (canGanache) {
           const gRate = getVariantGanachePrice(item, line.variant);
           const gSuffix =
-            showPrices && gRate !== null ? ` (+${formatCurrency(gRate, config)})` : "";
+            showPrices && gRate !== null
+              ? ` <span class="price-nowrap">(+${escapeHtml(formatCurrency(gRate, config))})</span>`
+              : "";
           ganacheHtml = `
             <label class="basket-ganache-opt">
               <input type="checkbox" data-basket-ganache ${ganacheSelected ? "checked" : ""} />
-              <span>Chocolate Ganache Finish${escapeHtml(gSuffix)}</span>
+              <span>Chocolate Ganache Finish${gSuffix}</span>
             </label>`;
         }
 
@@ -1055,8 +1057,11 @@
         elements.detailGanacheOpt.hidden = false;
         elements.detailGanacheCheckbox.checked = detailState.ganache;
         const gRate = getVariantGanachePrice(item, variant);
-        const suffix = config.showPrices && gRate !== null ? ` (+${formatCurrency(gRate, config)})` : "";
-        elements.detailGanacheLabel.textContent = `Add Chocolate Ganache Finish${suffix}`;
+        const suffix =
+          config.showPrices && gRate !== null
+            ? ` <span class="price-nowrap">(+${escapeHtml(formatCurrency(gRate, config))})</span>`
+            : "";
+        elements.detailGanacheLabel.innerHTML = `Add Chocolate Ganache Finish${suffix}`;
       }
     }
 
