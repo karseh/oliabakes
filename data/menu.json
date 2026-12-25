@@ -90,6 +90,7 @@
       "name": "Chocolate Swirl Bundt",
       "category": "tea-cakes",
       "description": "Signature 100% eggless rich chocolate swirl bundt baked fresh with pure butter and deep cocoa. Available in 400gm, 800gm & custom sizes with optional chocolate ganache finish.",
+      "imageNote": "Shape shown is for the 800gm variant — 400gm & custom sizes may vary in mould shape.",
       "image": "images/hero-chocolate-bundt.webp",
       "badge": "Bestseller",
       "eggless": true,
@@ -119,6 +120,7 @@
       "name": "Walnut Tea Cake",
       "category": "tea-cakes",
       "description": "Handcrafted 100% eggless fluted tea cake studded with roasted walnuts and baked fresh in small batches with pure butter. Available in 400gm, 800gm & custom sizes with optional chocolate ganache finish.",
+      "imageNote": "Shape shown is for the 800gm variant — 400gm & custom sizes may vary in mould shape.",
       "image": "images/walnut-tea-cake.webp",
       "badge": "Menu Classic",
       "eggless": true,
@@ -625,7 +627,7 @@
       "id": "anniversary-marble-bundt",
       "name": "Anniversary Marble Bundt Cake",
       "category": "celebration-seasonal",
-      "description": "Two-tone 100% eggless 800gm marble bundt cake styled with a butterfly accent & Happy Anniversary topper. Shape shown is for the 800gm variant (400gm / custom sizes may vary in mould shape).",
+      "description": "Two-tone 100% eggless marble bundt cake styled with a butterfly accent & Happy Anniversary topper. Available in 400gm, 800gm & custom sizes. Shape shown is for the 800gm variant (400gm & custom sizes may vary in mould shape).",
       "imageNote": "Shape shown is for the 800gm variant — 400gm & custom sizes may vary in mould shape.",
       "image": "images/anniversary-marble-bundt.webp",
       "badge": "Anniversary",
@@ -633,6 +635,11 @@
       "featured": false,
       "ganacheOption": true,
       "variants": [
+        {
+          "size": "400gm",
+          "price": 450,
+          "ganachePrice": 125
+        },
         {
           "size": "800gm",
           "price": 695,
@@ -643,8 +650,8 @@
           "price": null
         }
       ],
-      "defaultOrderSize": "800gm",
-      "defaultOrderPrice": 695
+      "defaultOrderSize": "400gm",
+      "defaultOrderPrice": 450
     },
     {
       "id": "chocolate-drizzle-cake",
