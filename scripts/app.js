@@ -98,7 +98,7 @@
         const sizePart = config.showSizes && variant.size ? variant.size : "";
         const pricePart =
           config.showPrices && variant.price !== null && variant.price !== undefined
-            ? `${config.currencySymbol}${variant.price}`
+            ? formatCurrency(variant.price, config)
             : "";
 
         const label = [sizePart, pricePart].filter(Boolean).join(" · ");
@@ -121,24 +121,42 @@
       if (priced.length > 0) {
         const minPrice = Math.min(...priced);
         const prefix = priced.length > 1 ? "From " : "";
-        return `<span class="price-value">${prefix}${escapeHtml(config.currencySymbol)}${minPrice}</span>`;
+        return `<span class="price-value">${prefix}${escapeHtml(formatCurrency(minPrice, config))}</span>`;
       }
     }
     return `<span class="price-note">${escapeHtml(config.priceHiddenLabel)}</span>`;
   }
 
+  function formatGanacheCardNote(item, config) {
+    if (item.ganacheIncluded) {
+      return '<p class="ganache-note">Includes Rich Chocolate Ganache Finish</p>';
+    }
+    if (!item.ganacheOption) return "";
+
+    if (config.showPrices && Array.isArray(item.variants)) {
+      const fees = [
+        ...new Set(
+          item.variants
+            .map((v) => v.ganachePrice)
+            .filter((p) => typeof p === "number" && !Number.isNaN(p))
+        )
+      ];
+      if (fees.length > 0) {
+        const feeText = fees.map((f) => `+${formatCurrency(f, config)}`).join(" / ");
+        return `<p class="ganache-note">Optional Chocolate Ganache (${escapeHtml(feeText)})</p>`;
+      }
+    }
+    return '<p class="ganache-note">Optional Chocolate Ganache Finish Available</p>';
+  }
+
   function renderCard(item, config) {
-    const itemMessage = buildItemOrderMessage(item);
-    const waHref = buildWhatsAppUrl(config.whatsappNumber, itemMessage);
     const badgeHtml = item.badge
       ? `<span class="card-badge">${escapeHtml(item.badge)}</span>`
       : "";
     const isAdded = state.basket.has(item.id);
     const addBtnClass = isAdded ? "btn-inquiry-toggle is-added" : "btn-inquiry-toggle";
     const addBtnLabel = isAdded ? "Added ✓" : "+ Add";
-    const ganacheHtml = item.ganacheOption
-      ? `<p class="ganache-note">Optional Chocolate Ganache Finish Available</p>`
-      : "";
+    const ganacheHtml = formatGanacheCardNote(item, config);
 
     const detailHref = `bakes/${encodeURIComponent(item.id)}/`;
 
@@ -169,13 +187,6 @@
                       aria-pressed="${isAdded ? "true" : "false"}">
                 ${addBtnLabel}
               </button>
-              <a href="${waHref}"
-                 class="btn btn-whatsapp btn-sm"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                <span class="wa-icon" aria-hidden="true"></span>
-                Order Now
-              </a>
             </div>
           </div>
         </div>
@@ -650,7 +661,9 @@
           .join("");
 
         let ganacheHtml = "";
-        if (canGanache) {
+        if (item.ganacheIncluded) {
+          ganacheHtml = '<span class="basket-ganache-included">Includes Chocolate Ganache Finish</span>';
+        } else if (canGanache) {
           const gRate = getVariantGanachePrice(item, line.variant);
           const gSuffix =
             showPrices && gRate !== null ? ` (+${formatCurrency(gRate, config)})` : "";

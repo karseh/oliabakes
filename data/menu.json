@@ -9,17 +9,53 @@
     "instagramUrl": "https://www.instagram.com/olia.bakes/",
     "googleMapsUrl": "https://maps.app.goo.gl/nT5dbuDNfiSDZed57",
     "currencySymbol": "₹",
-    "showPrices": false,
+    "showPrices": true,
     "showSizes": true,
     "priceHiddenLabel": "Price on WhatsApp",
     "defaultGreeting": "Hi Olia Bakes Please share your 100 percent eggless menu and price list Looking to order a fresh bake for ",
     "drawerPairings": {
-      "tea-cakes": ["fudgy-chocolate-brownies", "double-chocochip-cookies", "assorted-muffin-box", "chocolate-brookies-box", "winter-plum-cake"],
-      "muffins": ["fudgy-chocolate-brownies", "marble-tea-cake", "double-chocochip-cookies", "chocolate-swirl-bundt", "walnut-tea-cake"],
-      "brownies-cookies": ["chocolate-swirl-bundt", "walnut-tea-cake", "assorted-muffin-box", "marble-tea-cake", "chocolate-brookies-box"],
-      "brookies": ["chocolate-swirl-bundt", "marble-tea-cake", "assorted-muffin-box", "walnut-tea-cake", "double-chocochip-cookies"],
-      "celebration-seasonal": ["assorted-muffin-box", "brownie-gift-box", "wrapped-cookie-hamper", "chocolate-swirl-bundt", "fudgy-chocolate-brownies"],
-      "default": ["assorted-muffin-box", "fudgy-chocolate-brownies", "double-chocochip-cookies", "chocolate-swirl-bundt", "walnut-tea-cake"]
+      "tea-cakes": [
+        "fudgy-chocolate-brownies",
+        "double-chocochip-cookies",
+        "assorted-muffin-box",
+        "chocolate-brookies-box",
+        "winter-plum-cake"
+      ],
+      "muffins": [
+        "fudgy-chocolate-brownies",
+        "marble-tea-cake",
+        "double-chocochip-cookies",
+        "chocolate-swirl-bundt",
+        "walnut-tea-cake"
+      ],
+      "brownies-cookies": [
+        "chocolate-swirl-bundt",
+        "walnut-tea-cake",
+        "assorted-muffin-box",
+        "marble-tea-cake",
+        "chocolate-brookies-box"
+      ],
+      "brookies": [
+        "chocolate-swirl-bundt",
+        "marble-tea-cake",
+        "assorted-muffin-box",
+        "walnut-tea-cake",
+        "double-chocochip-cookies"
+      ],
+      "celebration-seasonal": [
+        "assorted-muffin-box",
+        "brownie-gift-box",
+        "wrapped-cookie-hamper",
+        "chocolate-swirl-bundt",
+        "fudgy-chocolate-brownies"
+      ],
+      "default": [
+        "assorted-muffin-box",
+        "fudgy-chocolate-brownies",
+        "double-chocochip-cookies",
+        "chocolate-swirl-bundt",
+        "walnut-tea-cake"
+      ]
     }
   },
   "categories": [
@@ -64,13 +100,13 @@
       "variants": [
         {
           "size": "400gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 595,
+          "ganachePrice": 125
         },
         {
           "size": "800gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 875,
+          "ganachePrice": 200
         },
         {
           "size": "Custom Sizes Available",
@@ -93,13 +129,13 @@
       "variants": [
         {
           "size": "400gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 525,
+          "ganachePrice": 125
         },
         {
           "size": "800gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 795,
+          "ganachePrice": 200
         },
         {
           "size": "Custom Sizes Available",
@@ -122,13 +158,13 @@
       "variants": [
         {
           "size": "400gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 475,
+          "ganachePrice": 125
         },
         {
           "size": "800gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 725,
+          "ganachePrice": 200
         },
         {
           "size": "Custom Sizes Available",
@@ -151,13 +187,13 @@
       "variants": [
         {
           "size": "400gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 450,
+          "ganachePrice": 125
         },
         {
           "size": "800gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 695,
+          "ganachePrice": 200
         },
         {
           "size": "Custom Sizes Available",
@@ -178,19 +214,21 @@
       "variants": [
         {
           "size": "400gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 525,
+          "ganachePrice": 125
         },
         {
           "size": "800gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 795,
+          "ganachePrice": 200
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "defaultOrderSize": "400gm",
+      "defaultOrderPrice": 525
     },
     {
       "id": "classic-chocolate-tea-cake",
@@ -205,19 +243,21 @@
       "variants": [
         {
           "size": "400gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 575,
+          "ganachePrice": 125
         },
         {
           "size": "800gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 850,
+          "ganachePrice": 200
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "defaultOrderSize": "400gm",
+      "defaultOrderPrice": 575
     },
     {
       "id": "carrot-walnut-cake",
@@ -232,19 +272,21 @@
       "variants": [
         {
           "size": "400gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 550,
+          "ganachePrice": 125
         },
         {
           "size": "800gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 825,
+          "ganachePrice": 200
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "defaultOrderSize": "400gm",
+      "defaultOrderPrice": 550
     },
     {
       "id": "assorted-muffin-box",
@@ -260,13 +302,14 @@
       "variants": [
         {
           "size": "Box of 6",
-          "price": null
+          "price": 550
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "ganacheOption": false
     },
     {
       "id": "red-velvet-muffins",
@@ -280,13 +323,16 @@
       "variants": [
         {
           "size": "Box of 6",
-          "price": null
+          "price": 580
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "defaultOrderSize": "Box of 6",
+      "defaultOrderPrice": 580,
+      "ganacheOption": false
     },
     {
       "id": "double-chocolate-muffins",
@@ -300,13 +346,16 @@
       "variants": [
         {
           "size": "Box of 6",
-          "price": null
+          "price": 580
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "defaultOrderSize": "Box of 6",
+      "defaultOrderPrice": 580,
+      "ganacheOption": false
     },
     {
       "id": "fudgy-chocolate-brownies",
@@ -318,17 +367,18 @@
       "eggless": true,
       "featured": true,
       "defaultOrderSize": "Box of 4",
-      "defaultOrderPrice": 800,
+      "defaultOrderPrice": 795,
       "variants": [
         {
           "size": "Box of 4",
-          "price": null
+          "price": 795
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "ganacheOption": false
     },
     {
       "id": "brownie-gift-box",
@@ -342,13 +392,16 @@
       "variants": [
         {
           "size": "Box of 4",
-          "price": null
+          "price": 795
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "defaultOrderSize": "Box of 4",
+      "defaultOrderPrice": 795,
+      "ganacheOption": false
     },
     {
       "id": "double-chocochip-cookies",
@@ -364,37 +417,37 @@
       "variants": [
         {
           "size": "Box of 6",
-          "price": null
+          "price": 450
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "ganacheOption": false
     },
     {
       "id": "wrapped-cookie-hamper",
       "name": "Individually Wrapped Cookie Gift Box",
       "category": "brownies-cookies",
-      "description": "Individually wrapped 100% eggless chocolate cookies—neat for gifting, parties & festive hampers.",
+      "description": "Individually wrapped Box of 6 100% eggless chocolate cookies—neat for gifting, parties & festive hampers.",
       "image": "images/cookies-gift-box.webp",
       "badge": "Gift Box",
       "eggless": true,
       "featured": false,
       "variants": [
         {
-          "size": "400gm",
-          "price": null
-        },
-        {
-          "size": "800gm",
-          "price": null
+          "size": "Box of 6",
+          "price": 480
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "defaultOrderSize": "Box of 6",
+      "defaultOrderPrice": 480,
+      "ganacheOption": false
     },
     {
       "id": "chocolate-brookies-box",
@@ -410,13 +463,14 @@
       "variants": [
         {
           "size": "Box of 6",
-          "price": null
+          "price": 450
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "ganacheOption": false
     },
     {
       "id": "winter-plum-cake",
@@ -432,21 +486,22 @@
       "variants": [
         {
           "size": "300gm",
-          "price": null
+          "price": 549
         },
         {
           "size": "600gm",
-          "price": null
+          "price": 949
         },
         {
           "size": "1kg",
-          "price": null
+          "price": 1499
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "ganacheOption": false
     },
     {
       "id": "christmas-plum-cake",
@@ -460,21 +515,24 @@
       "variants": [
         {
           "size": "300gm",
-          "price": null
+          "price": 549
         },
         {
           "size": "600gm",
-          "price": null
+          "price": 949
         },
         {
           "size": "1kg",
-          "price": null
+          "price": 1499
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "defaultOrderSize": "300gm",
+      "defaultOrderPrice": 549,
+      "ganacheOption": false
     },
     {
       "id": "rich-fruity-christmas-plum-cake",
@@ -488,81 +546,87 @@
       "variants": [
         {
           "size": "300gm",
-          "price": null
+          "price": 549
         },
         {
           "size": "600gm",
-          "price": null
+          "price": 949
         },
         {
           "size": "1kg",
-          "price": null
+          "price": 1499
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "defaultOrderSize": "300gm",
+      "defaultOrderPrice": 549,
+      "ganacheOption": false
     },
     {
       "id": "ferrero-celebration-cake",
       "name": "Ferrero Rocher Chocolate Celebration Cake",
       "category": "celebration-seasonal",
-      "description": "100% eggless chocolate bundt finished with dark chocolate glaze, gold pearls, Ferrero Rocher & Happy Birthday topper.",
+      "description": "100% eggless chocolate bundt made with rich dark chocolate ganache, gold pearls, Ferrero Rocher & Happy Birthday topper.",
       "image": "images/ferrero-celebration-cake.webp",
       "badge": "Custom Order",
       "eggless": true,
       "featured": false,
-      "ganacheOption": true,
+      "ganacheOption": false,
       "variants": [
         {
           "size": "400gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 729
         },
         {
           "size": "800gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 1199
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "defaultOrderSize": "400gm",
+      "defaultOrderPrice": 729,
+      "ganacheIncluded": true
     },
     {
       "id": "kitkat-ferrero-cake",
       "name": "KitKat & Ferrero Birthday Cake",
       "category": "celebration-seasonal",
-      "description": "100% eggless chocolate celebration cake topped with KitKat, Ferrero Rocher & a custom birthday plaque.",
+      "description": "100% eggless chocolate celebration cake finished with signature chocolate ganache, KitKat, Ferrero Rocher & a custom birthday plaque.",
       "image": "images/kitkat-ferrero-cake.webp",
       "badge": "Birthday",
       "eggless": true,
       "featured": false,
-      "ganacheOption": true,
+      "ganacheOption": false,
       "variants": [
         {
           "size": "400gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 729
         },
         {
           "size": "800gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 1199
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "defaultOrderSize": "400gm",
+      "defaultOrderPrice": 729,
+      "ganacheIncluded": true
     },
     {
       "id": "anniversary-marble-bundt",
       "name": "Anniversary Marble Bundt Cake",
       "category": "celebration-seasonal",
-      "description": "Two-tone 100% eggless marble bundt cake styled with a butterfly accent & Happy Anniversary topper.",
+      "description": "Two-tone 100% eggless 800gm marble bundt cake styled with a butterfly accent & Happy Anniversary topper. Shape shown is for the 800gm variant (400gm / custom sizes may vary in mould shape).",
+      "imageNote": "Shape shown is for the 800gm variant — 400gm & custom sizes may vary in mould shape.",
       "image": "images/anniversary-marble-bundt.webp",
       "badge": "Anniversary",
       "eggless": true,
@@ -570,20 +634,17 @@
       "ganacheOption": true,
       "variants": [
         {
-          "size": "400gm",
-          "price": null,
-          "ganachePrice": null
-        },
-        {
           "size": "800gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 695,
+          "ganachePrice": 200
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "defaultOrderSize": "800gm",
+      "defaultOrderPrice": 695
     },
     {
       "id": "chocolate-drizzle-cake",
@@ -594,23 +655,23 @@
       "badge": "Custom Order",
       "eggless": true,
       "featured": false,
-      "ganacheOption": true,
+      "ganacheOption": false,
       "variants": [
         {
           "size": "400gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 699
         },
         {
           "size": "800gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 1049
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "defaultOrderSize": "400gm",
+      "defaultOrderPrice": 699
     },
     {
       "id": "heart-chocolate-cake",
@@ -625,19 +686,21 @@
       "variants": [
         {
           "size": "400gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 595,
+          "ganachePrice": 125
         },
         {
           "size": "800gm",
-          "price": null,
-          "ganachePrice": null
+          "price": 875,
+          "ganachePrice": 200
         },
         {
           "size": "Custom Sizes Available",
           "price": null
         }
-      ]
+      ],
+      "defaultOrderSize": "400gm",
+      "defaultOrderPrice": 595
     }
   ]
 }
