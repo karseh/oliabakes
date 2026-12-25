@@ -2,6 +2,14 @@
   const MOBILE_BREAKPOINT = 768;
   const MOBILE_INITIAL_MENU_COUNT = 6;
   const SLIDE_INTERVAL_MS = 3800;
+  const BASKET_STORAGE_KEY = "oliaBakesBasketV1";
+  const BASE_PATH = document.body?.getAttribute("data-base-path") || "";
+
+  function resolveAssetPath(relPath) {
+    if (!relPath) return "";
+    if (/^(?:https?:|data:|\/)/i.test(relPath)) return relPath;
+    return `${BASE_PATH}${relPath}`;
+  }
 
   const state = {
     data: null,
@@ -15,6 +23,14 @@
     activeSlide: 0
   };
 
+  const detailState = {
+    sectionEl: null,
+    itemId: "",
+    variantIndex: 0,
+    ganache: false,
+    userSelected: false
+  };
+
   const elements = {
     bestsellersGrid: document.getElementById("bestsellers-grid"),
     categoryTabs: document.getElementById("category-tabs"),
@@ -23,25 +39,32 @@
     menuExpandWrap: document.getElementById("menu-expand-wrap"),
     menuExpandBtn: document.getElementById("menu-expand-btn"),
     menuSearch: document.getElementById("menu-search"),
-    basketFab: document.getElementById("basket-fab"),
-    basketFabLabel: document.getElementById("basket-fab-label"),
-    basketBackdrop: document.getElementById("basket-backdrop"),
-    basketDrawer: document.getElementById("basket-drawer"),
-    basketDrawerCount: document.getElementById("basket-drawer-count"),
-    basketCloseBtn: document.getElementById("basket-close-btn"),
-    basketItems: document.getElementById("basket-items"),
-    basketUpsell: document.getElementById("basket-upsell"),
-    basketUpsellList: document.getElementById("basket-upsell-list"),
-    basketNotesCard: document.getElementById("basket-notes-card"),
-    basketDate: document.getElementById("basket-date"),
-    basketArea: document.getElementById("basket-area"),
-    basketNotes: document.getElementById("basket-notes"),
-    basketTotalLabel: document.getElementById("basket-total-label"),
-    basketTotalValue: document.getElementById("basket-total-value"),
-    basketTotalSub: document.getElementById("basket-total-sub"),
-    basketWaBtn: document.getElementById("basket-wa-btn"),
-    basketContinueBtn: document.getElementById("basket-continue-btn"),
-    basketClearBtn: document.getElementById("basket-clear-btn"),
+    basketFab: null,
+    basketFabLabel: null,
+    basketBackdrop: null,
+    basketDrawer: null,
+    basketDrawerCount: null,
+    basketCloseBtn: null,
+    basketItems: null,
+    basketUpsell: null,
+    basketUpsellList: null,
+    basketNotesCard: null,
+    basketDate: null,
+    basketArea: null,
+    basketNotes: null,
+    basketTotalLabel: null,
+    basketTotalValue: null,
+    basketTotalSub: null,
+    basketWaBtn: null,
+    basketContinueBtn: null,
+    basketClearBtn: null,
+    detailSection: document.querySelector(".product-detail-section[data-product-id]"),
+    detailPrice: document.getElementById("detail-price"),
+    detailVariants: document.getElementById("detail-variant-row"),
+    detailGanacheOpt: document.getElementById("detail-ganache-opt"),
+    detailGanacheCheckbox: document.getElementById("detail-ganache-checkbox"),
+    detailGanacheLabel: document.getElementById("detail-ganache-label"),
+    detailAddBtn: document.getElementById("detail-add-btn"),
     conciergeForm: document.getElementById("concierge-form"),
     orderItemInput: document.getElementById("order-item"),
     copyPhoneBtn: document.getElementById("copy-phone-btn"),
@@ -56,6 +79,129 @@
     mobileNav: document.getElementById("mobile-nav"),
     yearSpan: document.getElementById("current-year")
   };
+
+  function ensureBasketDrawerMounted() {
+    if (document.getElementById("basket-drawer")) return;
+    const container = document.createElement("div");
+    container.innerHTML = `
+      <button type="button"
+              class="basket-fab"
+              id="basket-fab"
+              hidden
+              aria-haspopup="dialog"
+              aria-controls="basket-drawer"
+              aria-expanded="false">
+        <span class="basket-fab-dot" aria-hidden="true"></span>
+        <span id="basket-fab-label">0 Bakes · View List</span>
+        <span class="basket-fab-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <div class="basket-backdrop" id="basket-backdrop" hidden></div>
+      <aside class="basket-drawer"
+             id="basket-drawer"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="basket-drawer-title"
+             aria-hidden="true"
+             hidden>
+        <div class="basket-drawer-head">
+          <div>
+            <span class="eyebrow">WhatsApp Pre-Order</span>
+            <h2 id="basket-drawer-title">Your Selection (<span id="basket-drawer-count">0</span>)</h2>
+          </div>
+          <button type="button" class="basket-close-btn" id="basket-close-btn" aria-label="Close selection drawer">×</button>
+        </div>
+
+        <div class="basket-drawer-body">
+          <div class="basket-items" id="basket-items"></div>
+
+          <div class="basket-notes-card" id="basket-notes-card" hidden>
+            <div class="basket-notes-row">
+              <div class="form-field">
+                <label for="basket-date">Preferred Date</label>
+                <div class="date-input-wrap">
+                  <input type="text"
+                         id="basket-date"
+                         readonly
+                         class="date-picker-input"
+                         data-date-picker
+                         placeholder="Select date..."
+                         autocomplete="off" />
+                  <button type="button" class="date-picker-icon" aria-label="Open calendar" tabindex="-1">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="basket-area">Delivery Area (Delhi / NCR)</label>
+                <input type="text" id="basket-area" placeholder="e.g. Vasant Kunj, Gurugram" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="basket-notes">Notes &amp; Customisation</label>
+              <textarea id="basket-notes" rows="2" placeholder="Less sweet, birthday topper, gift box message, custom weight..."></textarea>
+            </div>
+          </div>
+
+          <section class="basket-upsell" id="basket-upsell" hidden aria-label="Pairs well together">
+            <div class="basket-upsell-head">
+              <span class="eyebrow">Pairs Well Together</span>
+              <span class="basket-upsell-note">Complete your box</span>
+            </div>
+            <div class="basket-upsell-list" id="basket-upsell-list"></div>
+          </section>
+        </div>
+
+        <div class="basket-drawer-footer" id="basket-drawer-footer">
+          <div class="basket-total-row" id="basket-total-row">
+            <span class="basket-total-label" id="basket-total-label">Pre-Order Summary</span>
+            <strong class="basket-total-value" id="basket-total-value">Pricing confirmed on WhatsApp</strong>
+          </div>
+          <p class="basket-total-sub" id="basket-total-sub" hidden></p>
+
+          <a href="#"
+             id="basket-wa-btn"
+             class="btn btn-whatsapp btn-block"
+             target="_blank"
+             rel="noopener noreferrer">
+            <span class="wa-icon" aria-hidden="true"></span>
+            Send Order to WhatsApp
+          </a>
+
+          <div class="basket-footer-links">
+            <button type="button" class="basket-text-btn" id="basket-continue-btn">+ Continue Browsing</button>
+            <button type="button" class="basket-text-btn is-muted" id="basket-clear-btn">Clear List</button>
+          </div>
+        </div>
+      </aside>
+    `;
+    while (container.firstElementChild) {
+      document.body.appendChild(container.firstElementChild);
+    }
+  }
+
+  function refreshBasketElements() {
+    elements.basketFab = document.getElementById("basket-fab");
+    elements.basketFabLabel = document.getElementById("basket-fab-label");
+    elements.basketBackdrop = document.getElementById("basket-backdrop");
+    elements.basketDrawer = document.getElementById("basket-drawer");
+    elements.basketDrawerCount = document.getElementById("basket-drawer-count");
+    elements.basketCloseBtn = document.getElementById("basket-close-btn");
+    elements.basketItems = document.getElementById("basket-items");
+    elements.basketUpsell = document.getElementById("basket-upsell");
+    elements.basketUpsellList = document.getElementById("basket-upsell-list");
+    elements.basketNotesCard = document.getElementById("basket-notes-card");
+    elements.basketDate = document.getElementById("basket-date");
+    elements.basketArea = document.getElementById("basket-area");
+    elements.basketNotes = document.getElementById("basket-notes");
+    elements.basketTotalLabel = document.getElementById("basket-total-label");
+    elements.basketTotalValue = document.getElementById("basket-total-value");
+    elements.basketTotalSub = document.getElementById("basket-total-sub");
+    elements.basketWaBtn = document.getElementById("basket-wa-btn");
+    elements.basketContinueBtn = document.getElementById("basket-continue-btn");
+    elements.basketClearBtn = document.getElementById("basket-clear-btn");
+  }
 
   function buildWhatsAppUrl(number, message) {
     return `https://api.whatsapp.com/send?phone=${number}&text=${encodeURIComponent(message)}`;
@@ -147,12 +293,12 @@
       ? `<p class="product-card-caption">${escapeHtml(item.imageNote)}</p>`
       : "";
 
-    const detailHref = `bakes/${encodeURIComponent(item.id)}/`;
+    const detailHref = `${BASE_PATH}bakes/${encodeURIComponent(item.id)}/`;
 
     return `
       <article class="product-card">
         <a href="${detailHref}" class="product-media" aria-label="View ${escapeHtml(item.name)} details">
-          <img src="${escapeHtml(item.image)}" alt="Eggless ${escapeHtml(item.name)} — Olia Bakes Delhi" loading="lazy" decoding="async" />
+          <img src="${escapeHtml(resolveAssetPath(item.image))}" alt="Eggless ${escapeHtml(item.name)} — Olia Bakes Delhi" loading="lazy" decoding="async" />
           ${badgeHtml}
         </a>
         ${imageNoteHtml}
@@ -576,8 +722,8 @@
   }
 
   function syncInquiryCardButtons() {
-    document.querySelectorAll("[data-inquiry-id]").forEach((btn) => {
-      const id = btn.getAttribute("data-inquiry-id");
+    document.querySelectorAll("[data-inquiry-id], [data-detail-add]").forEach((btn) => {
+      const id = btn.getAttribute("data-inquiry-id") || btn.getAttribute("data-detail-add");
       const added = state.basket.has(id);
       btn.classList.toggle("is-added", added);
       btn.setAttribute("aria-pressed", added ? "true" : "false");
@@ -628,7 +774,7 @@
       if (elements.basketTotalValue) elements.basketTotalValue.textContent = "Add items to begin";
       if (elements.basketTotalSub) elements.basketTotalSub.hidden = true;
       if (elements.basketWaBtn) {
-        elements.basketWaBtn.setAttribute("href", "#menu");
+        elements.basketWaBtn.setAttribute("href", `${BASE_PATH}#menu`);
         elements.basketWaBtn.removeAttribute("data-basket-items");
       }
       return;
@@ -671,7 +817,7 @@
 
         return `
           <article class="basket-item" data-basket-item-id="${escapeHtml(item.id)}">
-            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="basket-item-img" />
+            <img src="${escapeHtml(resolveAssetPath(item.image))}" alt="${escapeHtml(item.name)}" class="basket-item-img" />
             <div class="basket-item-main">
               <div class="basket-item-top">
                 <h3 class="basket-item-title">${escapeHtml(item.name)}</h3>
@@ -764,7 +910,7 @@
             : "";
         return `
           <div class="basket-upsell-row">
-            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="basket-upsell-img" loading="lazy" />
+            <img src="${escapeHtml(resolveAssetPath(item.image))}" alt="${escapeHtml(item.name)}" class="basket-upsell-img" loading="lazy" />
             <div class="basket-upsell-info">
               <p class="basket-upsell-title">${escapeHtml(item.name)}</p>
               <span class="basket-upsell-meta">${escapeHtml(sizeLabel)}${escapeHtml(priceLabel)}</span>
@@ -775,15 +921,151 @@
       .join("");
   }
 
-  function addBasketItem(itemId) {
+  function saveBasketState() {
+    try {
+      const payload = {
+        items: Array.from(state.basket.values()),
+        hasAutoOpenedDrawer: state.hasAutoOpenedDrawer,
+        dateIso: elements.basketDate?.dataset.isoDate || "",
+        area: elements.basketArea?.value || "",
+        notes: elements.basketNotes?.value || ""
+      };
+      localStorage.setItem(BASKET_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // Ignore storage quota or private browsing errors
+    }
+  }
+
+  function loadSavedBasket() {
+    if (!state.data?.items) return;
+    let saved = null;
+    try {
+      const raw = localStorage.getItem(BASKET_STORAGE_KEY);
+      if (raw) saved = JSON.parse(raw);
+    } catch {
+      saved = null;
+    }
+    if (!saved || typeof saved !== "object") return;
+
+    const byId = new Map(state.data.items.map((it) => [it.id, it]));
+    state.basket.clear();
+    if (Array.isArray(saved.items)) {
+      saved.items.forEach((entry) => {
+        if (!entry || !entry.itemId || !byId.has(entry.itemId)) return;
+        const item = byId.get(entry.itemId);
+        const variants = Array.isArray(item.variants) ? item.variants : [];
+        const maxIdx = Math.max(0, variants.length - 1);
+        const variantIndex = Math.max(0, Math.min(maxIdx, Number(entry.variantIndex) || 0));
+        const chosenVariant = variants[variantIndex];
+        const canGanache = Boolean(item.ganacheOption && !/custom/i.test(chosenVariant?.size || ""));
+        state.basket.set(item.id, {
+          itemId: item.id,
+          variantIndex,
+          ganache: canGanache ? Boolean(entry.ganache) : false,
+          qty: Math.max(1, Number(entry.qty) || 1)
+        });
+      });
+    }
+
+    if (typeof saved.hasAutoOpenedDrawer === "boolean") {
+      state.hasAutoOpenedDrawer = saved.hasAutoOpenedDrawer;
+    }
+    if (elements.basketDate && saved.dateIso) {
+      elements.basketDate.dataset.isoDate = saved.dateIso;
+      elements.basketDate.value = formatDisplayDate(saved.dateIso);
+    }
+    if (elements.basketArea && typeof saved.area === "string" && !elements.basketArea.value) {
+      elements.basketArea.value = saved.area;
+    }
+    if (elements.basketNotes && typeof saved.notes === "string" && !elements.basketNotes.value) {
+      elements.basketNotes.value = saved.notes;
+    }
+  }
+
+  function getDetailItem() {
+    if (!detailState.itemId || !state.data?.items) return null;
+    return state.data.items.find((it) => it.id === detailState.itemId) || null;
+  }
+
+  function syncDetailSelectionFromBasket() {
+    const item = getDetailItem();
+    if (!item) return;
+    const entry = state.basket.get(item.id);
+    if (entry) {
+      detailState.variantIndex = entry.variantIndex;
+      detailState.ganache = Boolean(entry.ganache);
+    } else if (!detailState.userSelected) {
+      detailState.variantIndex = getDefaultVariantIndex(item);
+      detailState.ganache = false;
+    }
+  }
+
+  function renderProductDetailControls() {
+    const item = getDetailItem();
+    if (!item || !elements.detailSection) return;
+    const config = state.data?.config || {};
+    const variants = Array.isArray(item.variants) ? item.variants : [];
+    const maxIdx = Math.max(0, variants.length - 1);
+    detailState.variantIndex = Math.max(0, Math.min(maxIdx, detailState.variantIndex));
+    const variant = variants[detailState.variantIndex] || variants[0] || { size: "Standard", price: null };
+    const isCustom = /custom/i.test(variant.size || "");
+    const canGanache = Boolean(item.ganacheOption && !isCustom);
+    if (!canGanache) {
+      detailState.ganache = false;
+    }
+
+    if (elements.detailVariants) {
+      elements.detailVariants.querySelectorAll("[data-detail-size]").forEach((btn) => {
+        const idx = Number(btn.getAttribute("data-detail-size"));
+        const isActive = idx === detailState.variantIndex;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+    }
+
+    if (elements.detailGanacheOpt && elements.detailGanacheCheckbox && elements.detailGanacheLabel) {
+      if (!canGanache) {
+        elements.detailGanacheOpt.hidden = true;
+        elements.detailGanacheCheckbox.checked = false;
+      } else {
+        elements.detailGanacheOpt.hidden = false;
+        elements.detailGanacheCheckbox.checked = detailState.ganache;
+        const gRate = getVariantGanachePrice(item, variant);
+        const suffix = config.showPrices && gRate !== null ? ` (+${formatCurrency(gRate, config)})` : "";
+        elements.detailGanacheLabel.textContent = `Add Chocolate Ganache Finish${suffix}`;
+      }
+    }
+
+    if (elements.detailPrice) {
+      if (!config.showPrices) {
+        elements.detailPrice.textContent = config.priceHiddenLabel || "Price on WhatsApp";
+      } else if (typeof variant.price === "number" && !Number.isNaN(variant.price)) {
+        const gRate = detailState.ganache && canGanache ? (getVariantGanachePrice(item, variant) || 0) : 0;
+        elements.detailPrice.textContent = formatCurrency(variant.price + gRate, config);
+      } else {
+        elements.detailPrice.textContent = "Custom Quote on WhatsApp";
+      }
+    }
+  }
+
+  function addBasketItem(itemId, options = {}) {
     if (!itemId || !state.data) return false;
     const item = state.data.items.find((it) => it.id === itemId);
     if (!item || state.basket.has(itemId)) return false;
 
+    const variants = Array.isArray(item.variants) ? item.variants : [];
+    const maxIdx = Math.max(0, variants.length - 1);
+    const chosenIdx =
+      typeof options.variantIndex === "number"
+        ? Math.max(0, Math.min(maxIdx, options.variantIndex))
+        : getDefaultVariantIndex(item);
+    const chosenVariant = variants[chosenIdx];
+    const canGanache = Boolean(item.ganacheOption && !/custom/i.test(chosenVariant?.size || ""));
+
     state.basket.set(itemId, {
       itemId,
-      variantIndex: getDefaultVariantIndex(item),
-      ganache: false,
+      variantIndex: chosenIdx,
+      ganache: canGanache ? Boolean(options.ganache) : false,
       qty: 1
     });
     syncBasketUI();
@@ -791,7 +1073,10 @@
   }
 
   function syncBasketUI() {
+    saveBasketState();
     syncInquiryCardButtons();
+    syncDetailSelectionFromBasket();
+    renderProductDetailControls();
     renderBasketDrawer();
   }
 
@@ -834,7 +1119,7 @@
     closeBasketDrawer();
   }
 
-  function toggleInquiryItem(itemId) {
+  function toggleInquiryItem(itemId, options = {}) {
     if (!itemId || !state.data) return;
     if (state.basket.has(itemId)) {
       state.basket.delete(itemId);
@@ -842,8 +1127,9 @@
       return;
     }
 
-    if (addBasketItem(itemId) && !state.hasAutoOpenedDrawer) {
+    if (addBasketItem(itemId, options) && !state.hasAutoOpenedDrawer) {
       state.hasAutoOpenedDrawer = true;
+      saveBasketState();
       openBasketDrawer();
     }
   }
@@ -1208,8 +1494,58 @@
 
     [elements.basketDate, elements.basketArea, elements.basketNotes].forEach((field) => {
       if (!field) return;
-      field.addEventListener("input", () => updateBasketWhatsAppLink(computeBasketSummary()));
+      field.addEventListener("input", () => {
+        saveBasketState();
+        updateBasketWhatsAppLink(computeBasketSummary());
+      });
     });
+
+    if (elements.detailVariants) {
+      elements.detailVariants.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-detail-size]");
+        if (!btn) return;
+        detailState.userSelected = true;
+        detailState.variantIndex = Number(btn.getAttribute("data-detail-size")) || 0;
+        const item = getDetailItem();
+        const chosen = item?.variants?.[detailState.variantIndex];
+        if (!item?.ganacheOption || /custom/i.test(chosen?.size || "")) {
+          detailState.ganache = false;
+        }
+        const entry = detailState.itemId ? state.basket.get(detailState.itemId) : null;
+        if (entry) {
+          entry.variantIndex = detailState.variantIndex;
+          entry.ganache = detailState.ganache;
+          syncBasketUI();
+        } else {
+          renderProductDetailControls();
+        }
+      });
+    }
+
+    if (elements.detailGanacheCheckbox) {
+      elements.detailGanacheCheckbox.addEventListener("change", () => {
+        detailState.userSelected = true;
+        detailState.ganache = elements.detailGanacheCheckbox.checked;
+        const entry = detailState.itemId ? state.basket.get(detailState.itemId) : null;
+        if (entry) {
+          entry.ganache = detailState.ganache;
+          syncBasketUI();
+        } else {
+          renderProductDetailControls();
+        }
+      });
+    }
+
+    if (elements.detailAddBtn) {
+      elements.detailAddBtn.addEventListener("click", () => {
+        const id = elements.detailAddBtn.getAttribute("data-detail-add");
+        if (!id) return;
+        toggleInquiryItem(id, {
+          variantIndex: detailState.variantIndex,
+          ganache: detailState.ganache
+        });
+      });
+    }
 
     if (elements.copyPhoneBtn) {
       elements.copyPhoneBtn.addEventListener("click", async () => {
@@ -1282,14 +1618,19 @@
 
   async function loadMenu() {
     try {
-      const response = await fetch("data/menu.json", { cache: "no-store" });
+      const response = await fetch(`${BASE_PATH}data/menu.json`, { cache: "no-store" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       state.data = await response.json();
+      loadSavedBasket();
       syncGlobalWhatsAppLinks(state.data.config);
       syncSlideshowFromMenu(state.data.items);
       renderBestsellers();
       renderCategoryTabs();
       renderMenuGrid();
+      syncDetailSelectionFromBasket();
+      renderProductDetailControls();
+      syncInquiryCardButtons();
+      renderBasketDrawer();
     } catch (err) {
       if (elements.menuGrid) {
         elements.menuGrid.innerHTML =
@@ -1300,8 +1641,9 @@
   }
 
   async function loadReviews() {
+    if (!elements.reviewsList && !elements.heroRatingLabel) return;
     try {
-      const response = await fetch("data/reviews.json", { cache: "no-store" });
+      const response = await fetch(`${BASE_PATH}data/reviews.json`, { cache: "no-store" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       state.reviewsData = await response.json();
       renderReviews();
@@ -1318,7 +1660,13 @@
     if (elements.yearSpan) {
       elements.yearSpan.textContent = String(new Date().getFullYear());
     }
+    if (elements.detailSection) {
+      detailState.sectionEl = elements.detailSection;
+      detailState.itemId = elements.detailSection.getAttribute("data-product-id") || "";
+    }
 
+    ensureBasketDrawerMounted();
+    refreshBasketElements();
     initSlideshow();
     initDatePickers();
     updateConciergePreview();

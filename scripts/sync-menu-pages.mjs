@@ -11,8 +11,9 @@ const { config, categories, items } = menu;
 const itemsById = new Map(items.map((item) => [item.id, item]));
 const categoryLabelById = new Map(categories.map((cat) => [cat.id, cat.label]));
 
-const CSS_VERSION = "20261224s";
+const CSS_VERSION = "20261224t";
 const ANALYTICS_VERSION = "20261224d";
+const APP_VERSION = "20261224u";
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -29,13 +30,6 @@ function formatCurrency(amount) {
 
 function buildWhatsAppHref(message) {
   return `https://api.whatsapp.com/send?phone=${config.whatsappNumber}&text=${encodeURIComponent(message)}`;
-}
-
-function buildItemOrderMessage(item) {
-  if (item.defaultOrderSize && item.defaultOrderPrice) {
-    return `Hi Olia Bakes I would like to order Eggless ${item.name} ${item.defaultOrderSize} at INR ${item.defaultOrderPrice}`;
-  }
-  return `Hi Olia Bakes I would like to preorder Eggless ${item.name} Could you share availability and pricing`;
 }
 
 function getSizesSummary(item) {
@@ -79,7 +73,16 @@ function getGanacheText(item) {
   return "Optional Chocolate Ganache Finish Available";
 }
 
-function buildVariantsHtml(item) {
+function getDefaultVariantIndex(item) {
+  const variants = Array.isArray(item.variants) ? item.variants : [];
+  if (variants.length === 0 || !item.defaultOrderSize) return 0;
+  const matched = variants.findIndex(
+    (v) => v.size.toLowerCase() === item.defaultOrderSize.toLowerCase()
+  );
+  return matched >= 0 ? matched : 0;
+}
+
+function buildRelatedVariantsHtml(item) {
   const pills = (item.variants || [])
     .map((v) => {
       const priceSuffix =
@@ -92,6 +95,69 @@ function buildVariantsHtml(item) {
     })
     .join("");
   return `<div class="variant-row">${pills}</div>`;
+}
+
+function buildDetailVariantsHtml(item) {
+  const variants = Array.isArray(item.variants) ? item.variants : [];
+  const defaultIdx = getDefaultVariantIndex(item);
+
+  const pills = variants
+    .map((v, idx) => {
+      const priceSuffix =
+        config.showPrices && typeof v.price === "number" && !Number.isNaN(v.price)
+          ? ` · ${formatCurrency(v.price)}`
+          : "";
+      const isCustom = /custom/i.test(v.size);
+      const isActive = idx === defaultIdx;
+      const cls = [
+        "variant-pill",
+        isCustom ? "is-custom" : "",
+        isActive ? "is-active" : ""
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `<button type="button" class="${cls}" data-detail-size="${idx}" aria-pressed="${isActive ? "true" : "false"}">${escapeHtml(`${v.size}${priceSuffix}`)}</button>`;
+    })
+    .join("");
+
+  return `
+            <div class="detail-selector-group">
+              <span class="detail-selector-label">Select Size</span>
+              <div class="variant-row detail-variant-row" id="detail-variant-row" role="group" aria-label="Choose size">${pills}</div>
+            </div>`;
+}
+
+function getDefaultVariantHeadlinePrice(item) {
+  const variants = Array.isArray(item.variants) ? item.variants : [];
+  const v = variants[getDefaultVariantIndex(item)] || variants[0];
+  if (!config.showPrices) return "";
+  if (v && typeof v.price === "number" && !Number.isNaN(v.price)) {
+    return formatCurrency(v.price);
+  }
+  return getHeadlinePriceText(item);
+}
+
+function buildDetailGanacheHtml(item) {
+  if (item.ganacheIncluded) {
+    return `<p class="ganache-note">Includes Rich Chocolate Ganache Finish</p>`;
+  }
+  if (!item.ganacheOption) return "";
+  const variants = Array.isArray(item.variants) ? item.variants : [];
+  const defaultVariant = variants[getDefaultVariantIndex(item)] || variants[0];
+  const isCustom = /custom/i.test(defaultVariant?.size || "");
+  const gPrice =
+    defaultVariant && typeof defaultVariant.ganachePrice === "number" && !Number.isNaN(defaultVariant.ganachePrice)
+      ? defaultVariant.ganachePrice
+      : item.ganachePrice;
+  const suffix =
+    config.showPrices && typeof gPrice === "number" && !Number.isNaN(gPrice)
+      ? ` (+${formatCurrency(gPrice)})`
+      : "";
+  return `
+            <label class="detail-ganache-opt" id="detail-ganache-opt"${isCustom ? " hidden" : ""}>
+              <input type="checkbox" id="detail-ganache-checkbox" />
+              <span id="detail-ganache-label">Add Chocolate Ganache Finish${escapeHtml(suffix)}</span>
+            </label>`;
 }
 
 function getRelatedIds(item, existingHtml) {
@@ -107,7 +173,6 @@ function getRelatedIds(item, existingHtml) {
 function renderRelatedCard(rel) {
   const catLabel = categoryLabelById.get(rel.category) || "";
   const relHref = `../../bakes/${encodeURIComponent(rel.id)}/`;
-  const waUrl = buildWhatsAppHref(buildItemOrderMessage(rel));
   const headlinePrice = getHeadlinePriceText(rel);
   const priceHtml = headlinePrice
     ? `<span class="price-value">${escapeHtml(headlinePrice)}</span>`
@@ -124,12 +189,17 @@ function renderRelatedCard(rel) {
               </div>
               <h3 class="product-title"><a href="${relHref}">${escapeHtml(rel.name)}</a></h3>
               <p class="product-desc">${escapeHtml(rel.description)}</p>
-              ${buildVariantsHtml(rel)}
+              ${buildRelatedVariantsHtml(rel)}
               <div class="product-footer">
                 ${priceHtml}
-                <a href="${escapeHtml(waUrl)}" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer">
-                  <span class="wa-icon" aria-hidden="true"></span>Order Now
-                </a>
+                <div class="card-cta-group">
+                  <button type="button"
+                          class="btn-inquiry-toggle"
+                          data-inquiry-id="${escapeHtml(rel.id)}"
+                          aria-pressed="false">
+                    + Add
+                  </button>
+                </div>
               </div>
             </div>
           </article>`;
@@ -181,9 +251,10 @@ function renderProductPage(item, relatedIds) {
   const hasCustomSizes = (item.variants || []).some((v) => /custom/i.test(v.size));
   const sizeDescList = hasCustomSizes ? `${sizesSummary}; custom sizes available` : sizesSummary;
   const metaDesc = `Order 100% Eggless ${item.name} (${sizeDescList}) in New Delhi from Olia Bakes. ${item.description} Pre-orders daily 9 AM – 9 PM on WhatsApp ${config.displayPhone}.`;
-  const waHref = buildWhatsAppHref(buildItemOrderMessage(item));
+  const detailPrice = getDefaultVariantHeadlinePrice(item);
   const headlinePrice = getHeadlinePriceText(item);
   const ganacheText = getGanacheText(item);
+  const defaultWaHref = buildWhatsAppHref(config.defaultGreeting);
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -274,7 +345,7 @@ ${JSON.stringify(productSchema, null, 2)}
 ${JSON.stringify(breadcrumbSchema, null, 2)}
   </script>
 </head>
-<body>
+<body data-base-path="../../">
   <div class="announcement-bar" role="region" aria-label="Bakery highlights">
     <div class="container announcement-inner">
       <span class="eggless-pill"><span class="veg-dot" aria-hidden="true"></span> 100% Eggless</span>
@@ -302,19 +373,24 @@ ${JSON.stringify(breadcrumbSchema, null, 2)}
       </nav>
 
       <div class="header-actions">
-        <a href="${escapeHtml(waHref)}"
-           class="btn btn-whatsapp btn-sm"
-           target="_blank"
-           rel="noopener noreferrer">
-          <span class="wa-icon" aria-hidden="true"></span>
-          Order Now
-        </a>
+        <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
       </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="../../#bestsellers">Signature Bestsellers</a>
+      <a href="../../#menu">Freshly Baked Menu</a>
+      <a href="../../#craft">Best Quality Ingredients</a>
+      <a href="../../#custom-order">Custom &amp; Bulk Orders</a>
+      <a href="../../#reviews">Google Reviews &amp; Instagram</a>
+      <a href="../../#faq">Pre-Order FAQ</a>
     </div>
   </header>
 
   <main>
-    <section class="product-detail-section">
+    <section class="product-detail-section" data-product-id="${escapeHtml(item.id)}">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../../">Home</a>
@@ -336,11 +412,11 @@ ${JSON.stringify(breadcrumbSchema, null, 2)}
             </div>
 
             <h1>Eggless ${escapeHtml(item.name)}</h1>
-            ${headlinePrice ? `<p class="product-detail-price">${escapeHtml(headlinePrice)}</p>` : ""}
+            ${detailPrice ? `<p class="product-detail-price" id="detail-price">${escapeHtml(detailPrice)}</p>` : headlinePrice ? `<p class="product-detail-price" id="detail-price">${escapeHtml(headlinePrice)}</p>` : ""}
             <p class="product-detail-desc">${escapeHtml(item.description)}</p>
 
-            ${buildVariantsHtml(item)}
-            ${ganacheText ? `<p class="ganache-note">${escapeHtml(ganacheText)}</p>` : ""}
+            ${buildDetailVariantsHtml(item)}
+            ${buildDetailGanacheHtml(item)}
 
             <div class="product-detail-specs">
               <div><strong>Available Sizes:</strong> ${escapeHtml(availableSizesSpec)}</div>${finishSpecHtml}
@@ -350,13 +426,13 @@ ${JSON.stringify(breadcrumbSchema, null, 2)}
             </div>
 
             <div class="product-detail-actions">
-              <a href="${escapeHtml(waHref)}"
-                 class="btn btn-whatsapp btn-lg"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                <span class="wa-icon" aria-hidden="true"></span>
-                Order Now
-              </a>
+              <button type="button"
+                      class="btn-inquiry-toggle btn-inquiry-lg"
+                      id="detail-add-btn"
+                      data-detail-add="${escapeHtml(item.id)}"
+                      aria-pressed="false">
+                + Add
+              </button>
               <a href="../../#menu" class="btn btn-outline btn-lg">← Back to Full Menu</a>
             </div>
           </div>
@@ -404,7 +480,7 @@ ${JSON.stringify(breadcrumbSchema, null, 2)}
       <div class="footer-col">
         <h4>Order &amp; Connect</h4>
         <ul>
-          <li><a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer">WhatsApp: +91 78891 13434</a></li>
+          <li><a href="${escapeHtml(defaultWaHref)}" target="_blank" rel="noopener noreferrer" data-whatsapp-default>WhatsApp: +91 78891 13434</a></li>
           <li><a href="tel:+917889113434">Call: +91 78891 13434</a></li>
           <li><a href="https://www.instagram.com/olia.bakes/" target="_blank" rel="noopener noreferrer">Instagram: @olia.bakes</a></li>
           <li><a href="https://maps.app.goo.gl/cQvXvjM3hAV7FFL6A" target="_blank" rel="noopener noreferrer">Google Business Profile</a></li>
@@ -418,17 +494,8 @@ ${JSON.stringify(breadcrumbSchema, null, 2)}
     </div>
   </footer>
 
-  <div class="mobile-sticky-bar" role="region" aria-label="Quick order actions">
-    <a href="../../#menu" class="sticky-menu-btn">Full Menu</a>
-    <a href="${escapeHtml(waHref)}"
-       class="btn btn-whatsapp sticky-wa-btn"
-       target="_blank"
-       rel="noopener noreferrer">
-      <span class="wa-icon" aria-hidden="true"></span>
-      Order Now
-    </a>
-  </div>
   <script src="../../scripts/analytics.js?v=${ANALYTICS_VERSION}" defer></script>
+  <script src="../../scripts/app.js?v=${APP_VERSION}" defer></script>
 </body>
 </html>
 `;

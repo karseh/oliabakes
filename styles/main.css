@@ -1670,6 +1670,73 @@ summary:focus-visible {
   gap: 0.8rem;
 }
 
+.detail-selector-group {
+  margin: 0 0 1rem;
+}
+
+.detail-selector-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cocoa);
+  margin-bottom: 0.5rem;
+}
+
+.detail-variant-row {
+  margin-bottom: 0;
+}
+
+.detail-variant-row .variant-pill {
+  cursor: pointer;
+  font-size: 0.86rem;
+  padding: 0.42rem 0.92rem;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.detail-variant-row .variant-pill:hover {
+  border-color: var(--gold);
+}
+
+.detail-variant-row .variant-pill.is-active {
+  background: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--bg-ivory);
+}
+
+.detail-ganache-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.52rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-ivory);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--cocoa);
+  cursor: pointer;
+}
+
+.detail-ganache-opt[hidden] {
+  display: none;
+}
+
+.detail-ganache-opt input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--espresso);
+  cursor: pointer;
+}
+
+.btn-inquiry-toggle.btn-inquiry-lg {
+  padding: 0.85rem 1.75rem;
+  font-size: 1rem;
+  min-width: 150px;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1100px) {
   .main-nav {

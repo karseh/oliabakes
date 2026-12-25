@@ -48,7 +48,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../../styles/main.css?v=20261224s" />
+  <link rel="stylesheet" href="../../styles/main.css?v=20261224t" />
 
   <script type="application/ld+json">
 {
@@ -106,7 +106,7 @@
 }
   </script>
 </head>
-<body>
+<body data-base-path="../../">
   <div class="announcement-bar" role="region" aria-label="Bakery highlights">
     <div class="container announcement-inner">
       <span class="eggless-pill"><span class="veg-dot" aria-hidden="true"></span> 100% Eggless</span>
@@ -134,19 +134,24 @@
       </nav>
 
       <div class="header-actions">
-        <a href="https://api.whatsapp.com/send?phone=917889113434&amp;text=Hi%20Olia%20Bakes%20I%20would%20like%20to%20order%20Eggless%20Chocolate%20Banana%20Tea%20Cake%20400gm%20at%20INR%20525"
-           class="btn btn-whatsapp btn-sm"
-           target="_blank"
-           rel="noopener noreferrer">
-          <span class="wa-icon" aria-hidden="true"></span>
-          Order Now
-        </a>
+        <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
       </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="../../#bestsellers">Signature Bestsellers</a>
+      <a href="../../#menu">Freshly Baked Menu</a>
+      <a href="../../#craft">Best Quality Ingredients</a>
+      <a href="../../#custom-order">Custom &amp; Bulk Orders</a>
+      <a href="../../#reviews">Google Reviews &amp; Instagram</a>
+      <a href="../../#faq">Pre-Order FAQ</a>
     </div>
   </header>
 
   <main>
-    <section class="product-detail-section">
+    <section class="product-detail-section" data-product-id="chocolate-banana-tea-cake">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../../">Home</a>
@@ -168,11 +173,19 @@
             </div>
 
             <h1>Eggless Chocolate Banana Tea Cake</h1>
-            <p class="product-detail-price">From ₹525</p>
+            <p class="product-detail-price" id="detail-price">₹525</p>
             <p class="product-detail-desc">Moist 100% eggless chocolate banana tea cake from our signature menu, baked fresh on pre-order.</p>
 
-            <div class="variant-row"><span class="variant-pill">400gm · ₹525</span><span class="variant-pill">800gm · ₹795</span><span class="variant-pill is-custom">Custom Sizes Available</span></div>
-            <p class="ganache-note">Optional Chocolate Ganache (+₹125 / +₹200)</p>
+            
+            <div class="detail-selector-group">
+              <span class="detail-selector-label">Select Size</span>
+              <div class="variant-row detail-variant-row" id="detail-variant-row" role="group" aria-label="Choose size"><button type="button" class="variant-pill is-active" data-detail-size="0" aria-pressed="true">400gm · ₹525</button><button type="button" class="variant-pill" data-detail-size="1" aria-pressed="false">800gm · ₹795</button><button type="button" class="variant-pill is-custom" data-detail-size="2" aria-pressed="false">Custom Sizes Available</button></div>
+            </div>
+            
+            <label class="detail-ganache-opt" id="detail-ganache-opt">
+              <input type="checkbox" id="detail-ganache-checkbox" />
+              <span id="detail-ganache-label">Add Chocolate Ganache Finish (+₹125)</span>
+            </label>
 
             <div class="product-detail-specs">
               <div><strong>Available Sizes:</strong> 400gm / 800gm (Custom Sizes Available)</div>
@@ -183,13 +196,13 @@
             </div>
 
             <div class="product-detail-actions">
-              <a href="https://api.whatsapp.com/send?phone=917889113434&amp;text=Hi%20Olia%20Bakes%20I%20would%20like%20to%20order%20Eggless%20Chocolate%20Banana%20Tea%20Cake%20400gm%20at%20INR%20525"
-                 class="btn btn-whatsapp btn-lg"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                <span class="wa-icon" aria-hidden="true"></span>
-                Order Now
-              </a>
+              <button type="button"
+                      class="btn-inquiry-toggle btn-inquiry-lg"
+                      id="detail-add-btn"
+                      data-detail-add="chocolate-banana-tea-cake"
+                      aria-pressed="false">
+                + Add
+              </button>
               <a href="../../#menu" class="btn btn-outline btn-lg">← Back to Full Menu</a>
             </div>
           </div>
@@ -220,9 +233,14 @@
               <div class="variant-row"><span class="variant-pill">400gm · ₹595</span><span class="variant-pill">800gm · ₹875</span><span class="variant-pill is-custom">Custom Sizes Available</span></div>
               <div class="product-footer">
                 <span class="price-value">From ₹595</span>
-                <a href="https://api.whatsapp.com/send?phone=917889113434&amp;text=Hi%20Olia%20Bakes%20I%20would%20like%20to%20order%20Eggless%20Chocolate%20Swirl%20Bundt%20400gm%20at%20INR%20595" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer">
-                  <span class="wa-icon" aria-hidden="true"></span>Order Now
-                </a>
+                <div class="card-cta-group">
+                  <button type="button"
+                          class="btn-inquiry-toggle"
+                          data-inquiry-id="chocolate-swirl-bundt"
+                          aria-pressed="false">
+                    + Add
+                  </button>
+                </div>
               </div>
             </div>
           </article>
@@ -242,9 +260,14 @@
               <div class="variant-row"><span class="variant-pill">400gm · ₹525</span><span class="variant-pill">800gm · ₹795</span><span class="variant-pill is-custom">Custom Sizes Available</span></div>
               <div class="product-footer">
                 <span class="price-value">From ₹525</span>
-                <a href="https://api.whatsapp.com/send?phone=917889113434&amp;text=Hi%20Olia%20Bakes%20I%20would%20like%20to%20order%20Eggless%20Walnut%20Tea%20Cake%20400gm%20at%20INR%20525" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer">
-                  <span class="wa-icon" aria-hidden="true"></span>Order Now
-                </a>
+                <div class="card-cta-group">
+                  <button type="button"
+                          class="btn-inquiry-toggle"
+                          data-inquiry-id="walnut-tea-cake"
+                          aria-pressed="false">
+                    + Add
+                  </button>
+                </div>
               </div>
             </div>
           </article>
@@ -263,9 +286,14 @@
               <div class="variant-row"><span class="variant-pill">400gm · ₹475</span><span class="variant-pill">800gm · ₹725</span><span class="variant-pill is-custom">Custom Sizes Available</span></div>
               <div class="product-footer">
                 <span class="price-value">From ₹475</span>
-                <a href="https://api.whatsapp.com/send?phone=917889113434&amp;text=Hi%20Olia%20Bakes%20I%20would%20like%20to%20order%20Eggless%20Choco%20Chip%20Tea%20Cake%20400gm%20at%20INR%20475" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer">
-                  <span class="wa-icon" aria-hidden="true"></span>Order Now
-                </a>
+                <div class="card-cta-group">
+                  <button type="button"
+                          class="btn-inquiry-toggle"
+                          data-inquiry-id="choco-chip-tea-cake"
+                          aria-pressed="false">
+                    + Add
+                  </button>
+                </div>
               </div>
             </div>
           </article>
@@ -301,7 +329,7 @@
       <div class="footer-col">
         <h4>Order &amp; Connect</h4>
         <ul>
-          <li><a href="https://api.whatsapp.com/send?phone=917889113434&amp;text=Hi%20Olia%20Bakes%20I%20would%20like%20to%20order%20Eggless%20Chocolate%20Banana%20Tea%20Cake%20400gm%20at%20INR%20525" target="_blank" rel="noopener noreferrer">WhatsApp: +91 78891 13434</a></li>
+          <li><a href="https://api.whatsapp.com/send?phone=917889113434&amp;text=Hi%20Olia%20Bakes!%20I'm%20checking%20oliabakes.com%20and%20wanted%20to%20check%20pre-order%20availability%20%2F%20delivery%20for%20" target="_blank" rel="noopener noreferrer" data-whatsapp-default>WhatsApp: +91 78891 13434</a></li>
           <li><a href="tel:+917889113434">Call: +91 78891 13434</a></li>
           <li><a href="https://www.instagram.com/olia.bakes/" target="_blank" rel="noopener noreferrer">Instagram: @olia.bakes</a></li>
           <li><a href="https://maps.app.goo.gl/cQvXvjM3hAV7FFL6A" target="_blank" rel="noopener noreferrer">Google Business Profile</a></li>
@@ -315,16 +343,7 @@
     </div>
   </footer>
 
-  <div class="mobile-sticky-bar" role="region" aria-label="Quick order actions">
-    <a href="../../#menu" class="sticky-menu-btn">Full Menu</a>
-    <a href="https://api.whatsapp.com/send?phone=917889113434&amp;text=Hi%20Olia%20Bakes%20I%20would%20like%20to%20order%20Eggless%20Chocolate%20Banana%20Tea%20Cake%20400gm%20at%20INR%20525"
-       class="btn btn-whatsapp sticky-wa-btn"
-       target="_blank"
-       rel="noopener noreferrer">
-      <span class="wa-icon" aria-hidden="true"></span>
-      Order Now
-    </a>
-  </div>
   <script src="../../scripts/analytics.js?v=20261224d" defer></script>
+  <script src="../../scripts/app.js?v=20261224u" defer></script>
 </body>
 </html>
