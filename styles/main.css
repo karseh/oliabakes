@@ -859,6 +859,21 @@ summary:focus-visible {
   transform: scale(1.03);
 }
 
+.product-card-caption {
+  margin: 0;
+  padding: 0.42rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  line-height: 1.38;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--muted);
+  background: var(--bg-ivory);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
 .card-badge {
   position: absolute;
   top: 0.75rem;

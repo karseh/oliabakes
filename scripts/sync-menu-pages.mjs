@@ -11,7 +11,7 @@ const { config, categories, items } = menu;
 const itemsById = new Map(items.map((item) => [item.id, item]));
 const categoryLabelById = new Map(categories.map((cat) => [cat.id, cat.label]));
 
-const CSS_VERSION = "20261224r";
+const CSS_VERSION = "20261224s";
 const ANALYTICS_VERSION = "20261224d";
 
 function escapeHtml(value) {
@@ -116,7 +116,7 @@ function renderRelatedCard(rel) {
           <article class="product-card">
             <a href="${relHref}" class="product-media" aria-label="View Eggless ${escapeHtml(rel.name)}">
               <img src="../../${escapeHtml(rel.image)}" alt="Eggless ${escapeHtml(rel.name)} — Olia Bakes Delhi" loading="lazy" decoding="async" />
-            </a>
+            </a>${rel.imageNote ? `\n            <p class="product-card-caption">${escapeHtml(rel.imageNote)}</p>` : ""}
             <div class="product-body">
               <div class="product-meta-row">
                 <span class="diet-tag"><span class="veg-dot" aria-hidden="true"></span>100% Eggless</span>

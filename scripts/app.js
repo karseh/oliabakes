@@ -143,6 +143,9 @@
     const addBtnClass = isAdded ? "btn-inquiry-toggle is-added" : "btn-inquiry-toggle";
     const addBtnLabel = isAdded ? "Added ✓" : "+ Add";
     const ganacheHtml = formatGanacheCardNote(item);
+    const imageNoteHtml = item.imageNote
+      ? `<p class="product-card-caption">${escapeHtml(item.imageNote)}</p>`
+      : "";
 
     const detailHref = `bakes/${encodeURIComponent(item.id)}/`;
 
@@ -152,6 +155,7 @@
           <img src="${escapeHtml(item.image)}" alt="Eggless ${escapeHtml(item.name)} — Olia Bakes Delhi" loading="lazy" decoding="async" />
           ${badgeHtml}
         </a>
+        ${imageNoteHtml}
         <div class="product-body">
           <div class="product-meta-row">
             <span class="diet-tag">
