@@ -125,6 +125,11 @@ summary:focus-visible {
   opacity: 0.45;
 }
 
+.announcement-promo {
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
 /* Header */
 .site-header {
   position: sticky;
@@ -1793,6 +1798,19 @@ summary:focus-visible {
   .hide-sm,
   .header-actions .btn-whatsapp {
     display: none;
+  }
+
+  .announcement-bar {
+    font-size: 0.78rem;
+    padding: 0.48rem 0;
+  }
+
+  .announcement-inner {
+    gap: 0.25rem 0.5rem;
+  }
+
+  .announcement-promo {
+    flex-basis: 100%;
   }
 
   .header-inner {

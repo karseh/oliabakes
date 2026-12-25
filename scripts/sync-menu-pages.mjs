@@ -11,7 +11,7 @@ const { config, categories, items } = menu;
 const itemsById = new Map(items.map((item) => [item.id, item]));
 const categoryLabelById = new Map(categories.map((cat) => [cat.id, cat.label]));
 
-const CSS_VERSION = "20261224t";
+const CSS_VERSION = "20261225a";
 const ANALYTICS_VERSION = "20261224d";
 const APP_VERSION = "20261224u";
 
@@ -353,6 +353,8 @@ ${JSON.stringify(breadcrumbSchema, null, 2)}
       <span>Open Daily 9 AM – 9 PM</span>
       <span class="announcement-sep hide-sm" aria-hidden="true">·</span>
       <span class="hide-sm">Pre-Orders Only</span>
+      <span class="announcement-sep hide-sm" aria-hidden="true">·</span>
+      <span class="announcement-promo">Free Delivery up to ₹150 on orders ₹1,199+</span>
     </div>
   </div>
 
