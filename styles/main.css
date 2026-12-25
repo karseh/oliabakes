@@ -782,8 +782,6 @@ summary:focus-visible {
 }
 
 .btn-inquiry-toggle {
-  /* Hidden for now; remove display: none to re-enable multi-item inquiry / checkout */
-  display: none;
   padding: 0.48rem 0.78rem;
   border-radius: 999px;
   border: 1.5px solid var(--border);
