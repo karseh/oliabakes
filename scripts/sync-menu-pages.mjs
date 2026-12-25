@@ -40,10 +40,10 @@ function getSizesSummary(item) {
 function getPriceBreakdownText(item) {
   const priced = (item.variants || []).filter((v) => typeof v.price === "number" && !Number.isNaN(v.price));
   if (!config.showPrices || priced.length === 0) {
-    return `Shared transparently on WhatsApp (${config.displayPhone})`;
+    return "Shared transparently on WhatsApp";
   }
   const parts = priced.map((v) => `${v.size}: ${formatCurrency(v.price)}`);
-  return `${parts.join(" · ")} (Custom quotes on WhatsApp ${config.displayPhone})`;
+  return `${parts.join(" · ")} (Custom quotes on WhatsApp)`;
 }
 
 function getHeadlinePriceText(item) {
