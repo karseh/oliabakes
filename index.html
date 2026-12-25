@@ -51,7 +51,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles/main.css?v=20261225a" />
+  <link rel="stylesheet" href="styles/main.css?v=20261225c" />
 
   <!-- Structured Data: Local Bakery -->
   <script type="application/ld+json">
@@ -178,7 +178,15 @@
         "name": "How do I place a pre-order?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Tap Order Now on any item (or use the Order Inquiry Builder on oliabakes.com) to message +91 78891 13434 with your preferred bake and date. We will confirm slot availability and arrange pickup or delivery details directly."
+          "text": "Tap + Add on any bake (or choose a size on any product page) to open your selection drawer, enter your preferred date and delivery area, and tap Send Order to WhatsApp (+91 78891 13434) so we can confirm availability directly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does delivery across Delhi NCR work and how is the ₹150 subsidy applied?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Orders of ₹1,199+ receive a delivery subsidy of up to ₹150 from our Vasant Kunj kitchen. If your local courier fare is ₹150 or less, delivery is completely free; on longer Delhi NCR routes or cab deliveries for delicate celebration cakes where actual courier charges exceed ₹150, ₹150 is deducted and only the remaining difference applies. Below ₹1,199, courier fares apply at actuals by pin code, and self-pickup from Vasant Kunj is free."
         }
       },
       {
@@ -186,7 +194,7 @@
         "name": "How do I check prices, weights, and flavour options?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Because our bakes are handcrafted to order, message us on WhatsApp at +91 78891 13434 (Daily 9 AM – 9 PM) for current sizes, custom box mixes, and pricing."
+          "text": "Every bake displays available weights, optional ganache add-ons, and INR pricing directly on our menu and product pages. For custom themes or bulk boxes, message us on WhatsApp at +91 78891 13434 (Daily 9 AM – 9 PM)."
         }
       },
       {
@@ -710,12 +718,17 @@
 
             <details class="faq-item">
               <summary>How do I place a pre-order?</summary>
-              <p>Tap <strong>Order Now</strong> on any item (or use the Order Inquiry Builder above) to message <strong>+91 78891 13434</strong> with your preferred bake and date. We will confirm slot availability and arrange pickup or delivery details directly.</p>
+              <p>Tap <strong>+ Add</strong> on any bake (or pick a size on any product page) to build your selection drawer, add your preferred date &amp; area, and tap <strong>Send Order to WhatsApp</strong> to confirm slots directly on <strong>+91 78891 13434</strong>.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>How does delivery work across Delhi NCR, and how is the ₹150 subsidy applied?</summary>
+              <p>Orders of <strong>₹1,199+</strong> include a delivery subsidy of <strong>up to ₹150</strong> from our Vasant Kunj kitchen. If the courier fare to your pin code is ₹150 or less, delivery is completely free; for longer NCR routes (like Central Delhi, Gurugram, or Noida) or cab deliveries for delicate celebration cakes where actual courier fares exceed ₹150, we deduct ₹150 and share only the remaining balance on WhatsApp. For orders under ₹1,199, actual courier charges apply by pin code, and self-pickup from Vasant Kunj is always free.</p>
             </details>
 
             <details class="faq-item">
               <summary>How do I check prices, weights, and flavour options?</summary>
-              <p>Because our bakes are handcrafted to order, message us on WhatsApp at <strong>+91 78891 13434</strong> for current sizes, custom box mixes, and pricing.</p>
+              <p>Every item shows weights, variants, and transparent INR prices on our menu cards and individual product pages. For custom sizes or bulk hampers, use the custom inquiry form above or message <strong>+91 78891 13434</strong>.</p>
             </details>
 
             <details class="faq-item">
@@ -854,6 +867,7 @@
     </div>
 
     <div class="basket-drawer-footer" id="basket-drawer-footer">
+      <div class="basket-delivery-promo" id="basket-delivery-promo">Delivery charges subsidized up to ₹150 on orders of ₹1,199+</div>
       <div class="basket-total-row" id="basket-total-row">
         <span class="basket-total-label" id="basket-total-label">Pre-Order Summary</span>
         <strong class="basket-total-value" id="basket-total-value">Pricing confirmed on WhatsApp</strong>
@@ -877,6 +891,6 @@
   </aside>
 
   <script src="scripts/analytics.js?v=20261224d" defer></script>
-  <script src="scripts/app.js?v=20261224u" defer></script>
+  <script src="scripts/app.js?v=20261225c" defer></script>
 </body>
 </html>

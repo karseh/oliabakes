@@ -11,6 +11,8 @@
     "currencySymbol": "₹",
     "showPrices": true,
     "showSizes": true,
+    "freeDeliveryThreshold": 1199,
+    "freeDeliveryCap": 150,
     "priceHiddenLabel": "Price on WhatsApp",
     "defaultGreeting": "Hi Olia Bakes! I'm checking oliabakes.com and wanted to check pre-order availability / delivery for ",
     "drawerPairings": {

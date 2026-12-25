@@ -55,6 +55,7 @@
     basketTotalLabel: null,
     basketTotalValue: null,
     basketTotalSub: null,
+    basketDeliveryPromo: null,
     basketWaBtn: null,
     basketContinueBtn: null,
     basketClearBtn: null,
@@ -154,6 +155,7 @@
         </div>
 
         <div class="basket-drawer-footer" id="basket-drawer-footer">
+          <div class="basket-delivery-promo" id="basket-delivery-promo">Delivery charges subsidized up to ₹150 on orders of ₹1,199+</div>
           <div class="basket-total-row" id="basket-total-row">
             <span class="basket-total-label" id="basket-total-label">Pre-Order Summary</span>
             <strong class="basket-total-value" id="basket-total-value">Pricing confirmed on WhatsApp</strong>
@@ -198,6 +200,7 @@
     elements.basketTotalLabel = document.getElementById("basket-total-label");
     elements.basketTotalValue = document.getElementById("basket-total-value");
     elements.basketTotalSub = document.getElementById("basket-total-sub");
+    elements.basketDeliveryPromo = document.getElementById("basket-delivery-promo");
     elements.basketWaBtn = document.getElementById("basket-wa-btn");
     elements.basketContinueBtn = document.getElementById("basket-continue-btn");
     elements.basketClearBtn = document.getElementById("basket-clear-btn");
@@ -710,6 +713,11 @@
         ? `${formatCurrency(subtotal, config)} + custom/quoted items`
         : formatCurrency(subtotal, config);
       sections.push("", `*Estimated Total:* ${totalValue}`);
+      const freeThreshold = Number(config.freeDeliveryThreshold) || 1199;
+      const freeCap = Number(config.freeDeliveryCap) || 150;
+      if (subtotal >= freeThreshold) {
+        sections.push(`• Delivery Promo: Delivery charges subsidized up to ${formatCurrency(freeCap, config)} (orders of ${formatCurrency(freeThreshold, config)}+)`);
+      }
     }
 
     sections.push(
@@ -760,6 +768,19 @@
           showPrices && hasPricedItems
             ? `${unitLabel} · ${formatCurrency(subtotal, config)}`
             : `${unitLabel} · View List`;
+      }
+    }
+
+    if (elements.basketDeliveryPromo) {
+      const freeThreshold = Number(config.freeDeliveryThreshold) || 1199;
+      const freeCap = Number(config.freeDeliveryCap) || 150;
+      const baseNote = `Delivery charges subsidized up to ${formatCurrency(freeCap, config)} on orders of ${formatCurrency(freeThreshold, config)}+`;
+      if (lines.length > 0 && showPrices && hasPricedItems && subtotal >= freeThreshold) {
+        elements.basketDeliveryPromo.textContent = `✓ ${baseNote}`;
+        elements.basketDeliveryPromo.classList.add("is-unlocked");
+      } else {
+        elements.basketDeliveryPromo.textContent = baseNote;
+        elements.basketDeliveryPromo.classList.remove("is-unlocked");
       }
     }
 
@@ -844,7 +865,10 @@
         elements.basketTotalValue.textContent = hasUnpricedItems
           ? `${formatCurrency(subtotal, config)} + custom quote`
           : formatCurrency(subtotal, config);
-        elements.basketTotalSub.textContent = "Delivery charges quoted by Delhi/NCR pin code on WhatsApp.";
+        elements.basketTotalSub.textContent =
+          subtotal >= (Number(config.freeDeliveryThreshold) || 1199)
+            ? `Remaining courier fare (if over ${formatCurrency(Number(config.freeDeliveryCap) || 150, config)}) quoted by Delhi/NCR pin code on WhatsApp.`
+            : "Delivery charges quoted by Delhi/NCR pin code on WhatsApp.";
         elements.basketTotalSub.hidden = false;
       } else {
         elements.basketTotalLabel.textContent = `${totalQty === 1 ? "1 Bake" : `${totalQty} Bakes`} Selected`;

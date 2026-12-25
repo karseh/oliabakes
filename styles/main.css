@@ -2347,6 +2347,28 @@ summary:focus-visible {
   gap: 0.65rem;
 }
 
+.basket-delivery-promo {
+  padding: 0.48rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--gold-light);
+  border: 1px solid #DFC9A4;
+  color: var(--cocoa);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.basket-delivery-promo.is-unlocked {
+  background: var(--eggless-bg);
+  border-color: rgba(27, 107, 58, 0.28);
+  color: var(--eggless);
+}
+
+.basket-delivery-promo[hidden] {
+  display: none;
+}
+
 .basket-total-row {
   display: flex;
   align-items: baseline;

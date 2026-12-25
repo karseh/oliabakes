@@ -11,9 +11,9 @@ const { config, categories, items } = menu;
 const itemsById = new Map(items.map((item) => [item.id, item]));
 const categoryLabelById = new Map(categories.map((cat) => [cat.id, cat.label]));
 
-const CSS_VERSION = "20261225a";
+const CSS_VERSION = "20261225c";
 const ANALYTICS_VERSION = "20261224d";
-const APP_VERSION = "20261224u";
+const APP_VERSION = "20261225c";
 
 function escapeHtml(value) {
   return String(value ?? "")
