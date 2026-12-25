@@ -51,7 +51,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles/main.css?v=20261224k" />
+  <link rel="stylesheet" href="styles/main.css?v=20261224m" />
 
   <!-- Structured Data: Local Bakery -->
   <script type="application/ld+json">
@@ -226,7 +226,7 @@
         <a href="#bestsellers">Bestsellers</a>
         <a href="#menu">Menu</a>
         <a href="#craft">Ingredients</a>
-        <a href="#custom-order">Order</a>
+        <a href="#custom-order">Custom Orders</a>
         <a href="#reviews">Reviews</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -251,7 +251,7 @@
       <a href="#bestsellers">Signature Bestsellers</a>
       <a href="#menu">Freshly Baked Menu</a>
       <a href="#craft">Best Quality Ingredients</a>
-      <a href="#custom-order">Order on WhatsApp</a>
+      <a href="#custom-order">Custom &amp; Bulk Orders</a>
       <a href="#reviews">Google Reviews &amp; Instagram</a>
       <a href="#faq">Pre-Order FAQ</a>
     </div>
@@ -283,15 +283,8 @@
           </p>
 
           <div class="hero-cta-group">
-            <a href="https://api.whatsapp.com/send?phone=917889113434&text=Hi%20Olia%20Bakes%20Please%20share%20your%20100%20percent%20eggless%20menu%20and%20price%20list%20Looking%20to%20order%20a%20fresh%20bake%20for%20"
-               class="btn btn-whatsapp btn-lg"
-               target="_blank"
-               rel="noopener noreferrer"
-               data-whatsapp-default>
-              <span class="wa-icon" aria-hidden="true"></span>
-              Order Now
-            </a>
-            <a href="#menu" class="btn btn-outline btn-lg">Explore Full Menu</a>
+            <a href="#menu" class="btn btn-espresso btn-lg">Explore Full Menu</a>
+            <a href="#custom-order" class="btn btn-outline btn-lg">Custom &amp; Bulk Orders</a>
           </div>
 
           <div class="hero-trust-row">
@@ -527,39 +520,39 @@
       </div>
     </section>
 
-    <!-- How Ordering Works + Interactive WhatsApp Concierge -->
+    <!-- Custom Celebration Cakes & Bulk Pre-Orders -->
     <section class="section section-linen" id="custom-order">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Pre-Orders Only</span>
-          <h2>Order Easily on WhatsApp</h2>
-          <p>Share what you would like to order along with your preferred date—we'll confirm availability, sizing, and pricing directly on WhatsApp.</p>
+          <span class="eyebrow">Custom &amp; Bulk Pre-Orders</span>
+          <h2>Custom Cakes &amp; Bulk Gift Orders</h2>
+          <p>Planning a multi-kg celebration cake, corporate hamper, wedding favours, or bulk festive boxes? Share your requirements below for personalised quotes on WhatsApp.</p>
         </div>
 
         <div class="steps-row">
           <div class="step-card">
             <span class="step-num">1</span>
-            <h3>Choose Your Bakes</h3>
-            <p>Select from our 100% eggless tea cakes, 6-pack muffin boxes, brownies, cookies, or celebration cakes.</p>
+            <h3>Share Your Custom Brief</h3>
+            <p>Tell us your event type, approximate weight or box count, theme preferences, and event date.</p>
           </div>
           <div class="step-card">
             <span class="step-num">2</span>
-            <h3>Message on WhatsApp</h3>
-            <p>Send your preferred flavour, occasion, and date to <strong>+91 78891 13434</strong>.</p>
+            <h3>Confirm Quotes &amp; Slots</h3>
+            <p>We review customisation details and confirm pricing and dispatch slots directly on WhatsApp (<strong>+91 78891 13434</strong>).</p>
           </div>
           <div class="step-card">
             <span class="step-num">3</span>
-            <h3>Baked Fresh to Order</h3>
-            <p>We bake your order fresh to schedule and coordinate pickup or delivery details on WhatsApp.</p>
+            <h3>Freshly Crafted to Schedule</h3>
+            <p>Baked fresh in small 100% eggless batches and packed for pickup or delivery across Delhi &amp; NCR.</p>
           </div>
         </div>
 
-        <!-- Interactive Custom Order Builder -->
+        <!-- Interactive Custom & Bulk Order Form -->
         <div class="concierge-card">
           <div class="concierge-info">
-            <span class="eyebrow">Order Inquiry Builder</span>
-            <h3>Build Your WhatsApp Message</h3>
-            <p>Ordering for tea-time, a birthday, an anniversary, or festive gifting? Fill in these quick details and tap send—your message opens pre-filled in WhatsApp.</p>
+            <span class="eyebrow">Custom &amp; Bulk Inquiry</span>
+            <h3>Request a Custom Quote</h3>
+            <p>Dedicated to bespoke celebration cakes, corporate gifting, return favours, and 10+ unit bulk orders. For regular menu items, use <strong>+ Add</strong> on any bake card above.</p>
             <div class="concierge-direct">
               <span>Prefer calling or messaging directly?</span>
               <div class="phone-row">
@@ -575,27 +568,27 @@
           <form class="concierge-form" id="concierge-form">
             <div class="form-row">
               <div class="form-field">
-                <label for="order-occasion">Occasion / Order Type</label>
+                <label for="order-occasion">Order / Event Type</label>
                 <select id="order-occasion" name="occasion">
-                  <option value="Tea-Time / Everyday Treat">Tea-Time / Everyday Treat</option>
-                  <option value="Birthday Celebration">Birthday Celebration</option>
-                  <option value="Anniversary Celebration">Anniversary Celebration</option>
-                  <option value="Gift Box / Festive Hamper">Gift Box / Festive Hamper</option>
-                  <option value="Seasonal Plum Cake">Seasonal Plum Cake</option>
+                  <option value="Custom Birthday / Theme Cake">Custom Birthday / Theme Cake</option>
+                  <option value="Anniversary / Multi-Tier Cake">Anniversary / Multi-Tier Cake</option>
+                  <option value="Corporate / Office Hampers">Corporate / Office Hampers</option>
+                  <option value="Wedding / Return Favours">Wedding / Return Favours</option>
+                  <option value="Bulk Festive Gift Boxes (10+ Units)">Bulk Festive Gift Boxes (10+ Units)</option>
                 </select>
               </div>
               <div class="form-field">
-                <label for="order-item">Preferred Bake / Flavour</label>
+                <label for="order-item">Approximate Weight or Quantity</label>
                 <input type="text"
                        id="order-item"
                        name="item"
-                       placeholder="e.g. Walnut Tea Cake or Muffin Box" />
+                       placeholder="e.g. 2 kg truffle cake or 25 gift boxes" />
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-field">
-                <label for="order-date">Preferred Date</label>
+                <label for="order-date">Event Date</label>
                 <div class="date-input-wrap">
                   <input type="text"
                          id="order-date"
@@ -611,20 +604,20 @@
                 </div>
               </div>
               <div class="form-field">
-                <label for="order-area">Your Location (New Delhi / NCR)</label>
+                <label for="order-area">Delivery Location (Delhi / NCR)</label>
                 <input type="text"
                        id="order-area"
                        name="area"
-                       placeholder="e.g. New Delhi" />
+                       placeholder="e.g. Vasant Kunj, Gurugram, Noida" />
               </div>
             </div>
 
             <div class="form-field">
-              <label for="order-notes">Custom Note (Topper, box count, or questions)</label>
+              <label for="order-notes">Theme, Flavour &amp; Packaging Notes</label>
               <input type="text"
                      id="order-notes"
                      name="notes"
-                     placeholder="e.g. Happy Birthday topper, box of 6 muffins" />
+                     placeholder="e.g. Chocolate ganache, butterfly topper, custom ribbon" />
             </div>
 
             <div class="message-preview" aria-live="polite">
@@ -634,7 +627,7 @@
 
             <button type="submit" class="btn btn-whatsapp btn-lg btn-block">
               <span class="wa-icon" aria-hidden="true"></span>
-              Send Order Inquiry on WhatsApp
+              Send Custom Order Inquiry on WhatsApp
             </button>
           </form>
         </div>
@@ -781,7 +774,7 @@
           <li><a href="#bestsellers">Customer Favourites</a></li>
           <li><a href="#menu">Freshly Baked Menu</a></li>
           <li><a href="#craft">Best Quality Ingredients</a></li>
-          <li><a href="#custom-order">Custom Order Builder</a></li>
+          <li><a href="#custom-order">Custom &amp; Bulk Orders</a></li>
           <li><a href="#faq">Pre-Order FAQ</a></li>
         </ul>
       </div>
@@ -898,20 +891,7 @@
     </div>
   </aside>
 
-  <!-- Mobile Sticky Conversion Bar -->
-  <div class="mobile-sticky-bar" role="region" aria-label="Quick order actions">
-    <a href="#menu" class="sticky-menu-btn">View Menu</a>
-    <a href="https://api.whatsapp.com/send?phone=917889113434&text=Hi%20Olia%20Bakes%20Please%20share%20your%20100%20percent%20eggless%20menu%20and%20price%20list%20Looking%20to%20order%20a%20fresh%20bake%20for%20"
-       class="btn btn-whatsapp sticky-wa-btn"
-       target="_blank"
-       rel="noopener noreferrer"
-       data-whatsapp-default>
-      <span class="wa-icon" aria-hidden="true"></span>
-      Order Now
-    </a>
-  </div>
-
   <script src="scripts/analytics.js?v=20261224c" defer></script>
-  <script src="scripts/app.js?v=20261224k" defer></script>
+  <script src="scripts/app.js?v=20261224l" defer></script>
 </body>
 </html>

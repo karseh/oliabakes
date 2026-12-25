@@ -707,11 +707,6 @@
   function syncBasketUI() {
     syncInquiryCardButtons();
     renderBasketDrawer();
-
-    if (elements.orderItemInput) {
-      elements.orderItemInput.value = getSelectedItemNames().join(", ");
-    }
-    updateConciergePreview();
   }
 
   function openBasketDrawer() {
@@ -1001,25 +996,27 @@
   }
 
   function buildConciergeMessage() {
-    const occasion = document.getElementById("order-occasion")?.value || "Pre-Order";
-    const item = elements.orderItemInput?.value.trim() || "Assorted Tea Cakes / Muffins";
+    const occasion = document.getElementById("order-occasion")?.value || "Custom / Bulk Pre-Order";
+    const item = elements.orderItemInput?.value.trim() || "To be discussed (Custom / Bulk)";
     const dateVal = getSelectedDateText(document.getElementById("order-date"));
-    const area = document.getElementById("order-area")?.value.trim() || "New Delhi";
+    const area = document.getElementById("order-area")?.value.trim() || "New Delhi / NCR";
     const notes = document.getElementById("order-notes")?.value.trim();
 
     const parts = [
-      "Hi Olia Bakes! I'd like to place a 100% eggless pre-order:",
-      `• Occasion: ${occasion}`,
-      `• Bake / Flavour: ${item}`,
-      dateVal ? `• Preferred Date: ${dateVal}` : "• Preferred Date: Flexible / Upcoming",
+      "Hi Olia Bakes! I'd like a quote for a custom / bulk 100% eggless order:",
+      "",
+      `*Custom / Bulk Details:*`,
+      `• Event / Type: ${occasion}`,
+      `• Weight / Qty: ${item}`,
+      `• Event Date: ${dateVal || "Flexible / Upcoming"}`,
       `• Location: ${area}`
     ];
 
     if (notes) {
-      parts.push(`• Notes: ${notes}`);
+      parts.push(`• Theme / Notes: ${notes}`);
     }
 
-    parts.push("Please share availability, sizes & pricing.");
+    parts.push("", "Please share availability, customisation options & pricing.");
     return parts.join("\n");
   }
 

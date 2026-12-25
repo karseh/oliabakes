@@ -271,6 +271,8 @@ summary:focus-visible {
 
 .btn-block {
   width: 100%;
+  white-space: normal;
+  text-align: center;
 }
 
 .btn-whatsapp {
@@ -281,6 +283,16 @@ summary:focus-visible {
 
 .btn-whatsapp:hover {
   background: var(--whatsapp-hover);
+}
+
+.btn-espresso {
+  background: var(--espresso);
+  color: var(--bg-ivory);
+  box-shadow: 0 8px 20px rgba(38, 23, 16, 0.22);
+}
+
+.btn-espresso:hover {
+  background: var(--espresso-soft);
 }
 
 .btn-outline {
@@ -1084,6 +1096,14 @@ summary:focus-visible {
   align-items: start;
 }
 
+.concierge-info,
+.concierge-form,
+.concierge-direct,
+.message-preview {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .concierge-info h3 {
   font-family: var(--font-serif);
   font-size: 1.85rem;
@@ -1163,6 +1183,7 @@ summary:focus-visible {
 }
 
 .form-field {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -1176,6 +1197,9 @@ summary:focus-visible {
 
 .form-field input,
 .form-field select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 0.66rem 0.85rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
@@ -1211,6 +1235,8 @@ summary:focus-visible {
   margin: 0;
   font-size: 0.88rem;
   color: var(--espresso);
+  white-space: pre-line;
+  line-height: 1.5;
 }
 
 /* Reviews & Instagram Proof */
@@ -2260,7 +2286,7 @@ summary:focus-visible {
 @media (max-width: 768px) {
   .basket-fab {
     right: 0.9rem;
-    bottom: calc(4.85rem + env(safe-area-inset-bottom));
+    bottom: calc(1.1rem + env(safe-area-inset-bottom));
     padding: 0.72rem 1.05rem;
     font-size: 0.85rem;
   }
