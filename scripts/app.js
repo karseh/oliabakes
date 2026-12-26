@@ -1627,6 +1627,21 @@
       });
     }
 
+    document.querySelectorAll('a[href="#top"]').forEach((anchor) => {
+      anchor.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (elements.mobileNav && elements.navToggle && !elements.mobileNav.hidden) {
+          elements.navToggle.setAttribute("aria-expanded", "false");
+          elements.mobileNav.hidden = true;
+        }
+        const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+        window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+        if (window.location.hash) {
+          window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+        }
+      });
+    });
+
     let lastCompact = window.innerWidth <= MOBILE_BREAKPOINT;
     window.addEventListener("resize", () => {
       const isCompact = window.innerWidth <= MOBILE_BREAKPOINT;

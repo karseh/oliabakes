@@ -13,7 +13,7 @@ const categoryLabelById = new Map(categories.map((cat) => [cat.id, cat.label]));
 
 const CSS_VERSION = "20261225d";
 const ANALYTICS_VERSION = "20261224d";
-const APP_VERSION = "20261225d";
+const APP_VERSION = "20261226a";
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -345,7 +345,7 @@ ${JSON.stringify(productSchema, null, 2)}
 ${JSON.stringify(breadcrumbSchema, null, 2)}
   </script>
 </head>
-<body data-base-path="../../">
+<body id="top" data-base-path="../../">
   <div class="announcement-bar" role="region" aria-label="Bakery highlights">
     <div class="container announcement-inner">
       <span class="eggless-pill"><span class="veg-dot" aria-hidden="true"></span> 100% Eggless</span>
@@ -358,7 +358,7 @@ ${JSON.stringify(breadcrumbSchema, null, 2)}
     </div>
   </div>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="container header-inner">
       <a href="../../" class="brand-lockup" aria-label="Olia Bakes Home">
         <img src="../../images/olia-logo.png" alt="Olia Bakes crest logo" class="brand-logo" width="62" height="54" />
