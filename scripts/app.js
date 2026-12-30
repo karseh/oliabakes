@@ -1700,6 +1700,21 @@
     }
   }
 
+  function alignInitialHashTarget() {
+    const hash = window.location.hash;
+    if (!hash || hash === "#top" || hash.length < 2) return;
+    let target = null;
+    try {
+      target = document.querySelector(hash);
+    } catch {
+      return;
+    }
+    if (!target) return;
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+    });
+  }
+
   function init() {
     if (elements.yearSpan) {
       elements.yearSpan.textContent = String(new Date().getFullYear());
@@ -1709,14 +1724,25 @@
       detailState.itemId = elements.detailSection.getAttribute("data-product-id") || "";
     }
 
+    let userInteractedBeforeReady = false;
+    const markUserInteracted = () => {
+      userInteractedBeforeReady = true;
+    };
+    window.addEventListener("wheel", markUserInteracted, { once: true, passive: true });
+    window.addEventListener("touchstart", markUserInteracted, { once: true, passive: true });
+    window.addEventListener("keydown", markUserInteracted, { once: true, passive: true });
+
     ensureBasketDrawerMounted();
     refreshBasketElements();
     initSlideshow();
     initDatePickers();
     updateConciergePreview();
     bindEvents();
-    loadMenu();
-    loadReviews();
+    Promise.allSettled([loadMenu(), loadReviews()]).then(() => {
+      if (!userInteractedBeforeReady) {
+        alignInitialHashTarget();
+      }
+    });
   }
 
   document.addEventListener("DOMContentLoaded", init);
