@@ -435,7 +435,28 @@ summary:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem;
-  margin-bottom: 1.8rem;
+  margin-bottom: 0.95rem;
+}
+
+.hero-group-note {
+  margin: 0 0 1.45rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.hero-group-link {
+  color: var(--whatsapp);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(24, 117, 66, 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.hero-group-link:hover {
+  color: var(--whatsapp-hover);
+  text-decoration-color: var(--whatsapp-hover);
 }
 
 .hero-trust-row {
