@@ -58,10 +58,12 @@
   {
     "@context": "https://schema.org",
     "@type": "Bakery",
+    "@id": "https://oliabakes.com/#bakery",
     "name": "Olia Bakes",
-    "description": "Handcrafted 100% eggless tea cakes, muffins, brownies, cookies, and custom celebration cakes baked fresh to order in New Delhi.",
+    "description": "Handcrafted 100% eggless tea cakes, muffins, brownies, cookies, and custom celebration cakes baked fresh to order in Vasant Kunj, South Delhi.",
     "url": "https://oliabakes.com/",
     "logo": "https://oliabakes.com/images/olia-logo.png",
+    "priceRange": "₹₹",
     "image": [
       "https://oliabakes.com/images/hero-chocolate-bundt.webp",
       "https://oliabakes.com/images/assorted-muffins-box.webp",
@@ -84,10 +86,14 @@
       "addressRegion": "Delhi",
       "addressCountry": "IN"
     },
-    "areaServed": {
-      "@type": "AdministrativeArea",
-      "name": "Delhi NCR"
-    },
+    "areaServed": [
+      { "@type": "Place", "name": "Vasant Kunj, South Delhi" },
+      { "@type": "Place", "name": "South Delhi" },
+      { "@type": "AdministrativeArea", "name": "New Delhi" },
+      { "@type": "AdministrativeArea", "name": "Gurugram" },
+      { "@type": "AdministrativeArea", "name": "Noida" },
+      { "@type": "AdministrativeArea", "name": "Delhi NCR" }
+    ],
     "sameAs": [
       "https://www.instagram.com/olia.bakes/",
       "https://maps.app.goo.gl/cQvXvjM3hAV7FFL6A"
@@ -183,10 +189,18 @@
       },
       {
         "@type": "Question",
-        "name": "How does delivery across Delhi NCR work and how is the ₹150 subsidy applied?",
+        "name": "How far in advance should I order?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Orders of ₹1,199+ receive a delivery subsidy of up to ₹150 from our Vasant Kunj kitchen. If your local courier fare is ₹150 or less, delivery is completely free; on longer Delhi NCR routes or cab deliveries for delicate celebration cakes where actual courier charges exceed ₹150, ₹150 is deducted and only the remaining difference applies. Below ₹1,199, courier fares apply at actuals by pin code, and self-pickup from Vasant Kunj is free."
+          "text": "Because every bake is made fresh to order in small batches, we recommend placing tea cake, muffin, brownie, and cookie pre-orders 24–48 hours in advance, and custom celebration cakes or 10+ bulk gift boxes 3–5 days ahead (earlier during festive weeks like Lohri, Diwali, or Christmas). Message us on WhatsApp at +91 78891 13434 to check urgent or upcoming slots."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you deliver in South Delhi and across Delhi NCR, and how is the ₹150 subsidy applied?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes—we deliver across South Delhi (including Vasant Kunj, Vasant Vihar, Saket, Hauz Khas, and nearby areas) as well as Central Delhi, Gurugram, and Noida. Orders of ₹1,199+ receive a delivery subsidy of up to ₹150 from our Vasant Kunj kitchen: if your courier fare is ₹150 or less, delivery is completely free; on longer Delhi NCR routes or cab deliveries for delicate celebration cakes where actual charges exceed ₹150, we deduct ₹150 and share only the remaining balance on WhatsApp. Below ₹1,199, actual courier fares apply by pin code, and self-pickup from Vasant Kunj is free."
         }
       },
       {
@@ -749,8 +763,13 @@
             </details>
 
             <details class="faq-item">
-              <summary>How does delivery work across Delhi NCR, and how is the ₹150 subsidy applied?</summary>
-              <p>Orders of <strong>₹1,199+</strong> include a delivery subsidy of <strong>up to ₹150</strong> from our Vasant Kunj kitchen. If the courier fare to your pin code is ₹150 or less, delivery is completely free; for longer NCR routes (like Central Delhi, Gurugram, or Noida) or cab deliveries for delicate celebration cakes where actual courier fares exceed ₹150, we deduct ₹150 and share only the remaining balance on WhatsApp. For orders under ₹1,199, actual courier charges apply by pin code, and self-pickup from Vasant Kunj is always free.</p>
+              <summary>How far in advance should I order?</summary>
+              <p>Because every bake is made fresh to order in small batches, we recommend placing tea cake, muffin, brownie, and cookie pre-orders <strong>24–48 hours in advance</strong>, and custom celebration cakes or 10+ bulk gift boxes <strong>3–5 days ahead</strong> (earlier during festive weeks like Lohri, Diwali, or Christmas). Message us on WhatsApp at <strong>+91 78891 13434</strong> to check urgent or upcoming slots.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Do you deliver in South Delhi and across Delhi NCR, and how is the ₹150 subsidy applied?</summary>
+              <p>Yes—we deliver across <strong>South Delhi</strong> (including Vasant Kunj, Vasant Vihar, Saket, Hauz Khas, and nearby areas) as well as Central Delhi, Gurugram, and Noida. Orders of <strong>₹1,199+</strong> include a delivery subsidy of <strong>up to ₹150</strong> from our Vasant Kunj kitchen: if the courier fare to your pin code is ₹150 or less, delivery is completely free; for longer Delhi NCR routes or cab deliveries for delicate celebration cakes where actual courier fares exceed ₹150, we deduct ₹150 and share only the remaining balance on WhatsApp. For orders under ₹1,199, actual courier charges apply by pin code, and self-pickup from Vasant Kunj is always free.</p>
             </details>
 
             <details class="faq-item">
