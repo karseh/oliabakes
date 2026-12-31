@@ -355,6 +355,11 @@ ${JSON.stringify(breadcrumbSchema, null, 2)}
       <span class="hide-sm">Pre-Orders Only</span>
       <span class="announcement-sep hide-sm" aria-hidden="true">·</span>
       <span class="announcement-promo">Free Delivery up to ₹150 on orders ₹1,199+</span>
+      <span class="announcement-sep hide-sm" aria-hidden="true">·</span>
+      <a href="https://chat.whatsapp.com/Lk02uP76OvaHkhuLVcxC26" class="announcement-group-link" target="_blank" rel="noopener noreferrer">
+        <span class="wa-icon" aria-hidden="true"></span>
+        <span>Join Offers &amp; Batch Drops</span>
+      </a>
     </div>
   </div>
 
@@ -483,6 +488,7 @@ ${JSON.stringify(breadcrumbSchema, null, 2)}
         <h4>Order &amp; Connect</h4>
         <ul>
           <li><a href="${escapeHtml(defaultWaHref)}" target="_blank" rel="noopener noreferrer" data-whatsapp-default>WhatsApp: +91 78891 13434</a></li>
+          <li><a href="https://chat.whatsapp.com/Lk02uP76OvaHkhuLVcxC26" target="_blank" rel="noopener noreferrer">WhatsApp Offers &amp; Drops Group</a></li>
           <li><a href="tel:+917889113434">Call: +91 78891 13434</a></li>
           <li><a href="https://www.instagram.com/olia.bakes/" target="_blank" rel="noopener noreferrer">Instagram: @olia.bakes</a></li>
           <li><a href="https://maps.app.goo.gl/cQvXvjM3hAV7FFL6A" target="_blank" rel="noopener noreferrer">Google Business Profile</a></li>
