@@ -1156,7 +1156,7 @@
       return;
     }
 
-    if (addBasketItem(itemId, options) && !state.hasAutoOpenedDrawer) {
+    if (addBasketItem(itemId, options)) {
       state.hasAutoOpenedDrawer = true;
       saveBasketState();
       openBasketDrawer();
