@@ -14,7 +14,7 @@
     "freeDeliveryThreshold": 1199,
     "freeDeliveryCap": 150,
     "priceHiddenLabel": "Price on WhatsApp",
-    "defaultGreeting": "Hi Olia Bakes! I'm checking oliabakes.com and wanted to check pre-order availability / delivery for ",
+    "defaultGreeting": "Hi Olia Bakes! I'm on oliabakes.com — could you help me with pre-order availability and placing an order?",
     "drawerPairings": {
       "tea-cakes": [
         "fudgy-chocolate-brownies",
