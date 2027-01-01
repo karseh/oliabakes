@@ -2,7 +2,7 @@
   "config": {
     "source": "Google Business Profile",
     "averageRating": 5.0,
-    "totalReviews": 45,
+    "totalReviews": 54,
     "googleMapsUrl": "https://maps.app.goo.gl/cQvXvjM3hAV7FFL6A",
     "maxDisplayed": 4
   },
